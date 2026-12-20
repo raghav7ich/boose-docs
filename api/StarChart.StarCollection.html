@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class StarCollection | Assignment Documentation </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class StarCollection | Assignment Documentation ">
+      
+      <meta name="description" content="Loads and holds every star from a HYG-format CSV file, and provides helper methods for finding stars.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/new/feature6-documentation/apiSpec/new?filename=StarChart_StarCollection.md&amp;value=---%0Auid%3A%20StarChart.StarCollection%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Binay Kumar Chand - Advanced Software Engineering Portfolio">
+            Binay Kumar Chand - Advanced Software Engineering Portfolio
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="StarChart.StarCollection">
+
+
+
+  <h1 id="StarChart_StarCollection" data-uid="StarChart.StarCollection" class="text-break">
+    <span dir="auto">Class StarCollection</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/01Assignment1_AIprogramming_3DstarChart/StarChart/StarChart/StarCollection.cs/#L13"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="StarChart.html">StarChart</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>StarChart.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Loads and holds every star from a HYG-format CSV file,
+and provides helper methods for finding stars.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class StarCollection : IEnumerable&lt;Star&gt;, IEnumerable</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">StarCollection</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="StarChart.Star.html">Star</a>&gt;</div>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerable">IEnumerable</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="StarChart_StarCollection_Count_" data-uid="StarChart.StarCollection.Count*" data-overload></a>
+
+  <h3 id="StarChart_StarCollection_Count" data-uid="StarChart.StarCollection.Count">
+    <span dir="auto">Count</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/01Assignment1_AIprogramming_3DstarChart/StarChart/StarChart/StarCollection.cs/#L26"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Number of stars loaded.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Count { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="StarChart_StarCollection_Item_" data-uid="StarChart.StarCollection.Item*" data-overload></a>
+
+  <h3 id="StarChart_StarCollection_Item_System_Int32_" data-uid="StarChart.StarCollection.Item(System.Int32)">
+    <span dir="auto">this[int]</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/01Assignment1_AIprogramming_3DstarChart/StarChart/StarChart/StarCollection.cs/#L36"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the star at the given position in the collection.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Star this[int index] { get; }</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Zero-based index.</p>
+</dd>
+  </dl>
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="StarChart.Star.html">Star</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="StarChart_StarCollection_NamedStars_" data-uid="StarChart.StarCollection.NamedStars*" data-overload></a>
+
+  <h3 id="StarChart_StarCollection_NamedStars" data-uid="StarChart.StarCollection.NamedStars">
+    <span dir="auto">NamedStars</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/01Assignment1_AIprogramming_3DstarChart/StarChart/StarChart/StarCollection.cs/#L39"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>All stars that have a proper (common) name.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IEnumerable&lt;Star&gt; NamedStars { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="StarChart.Star.html">Star</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="StarChart_StarCollection_SkippedLines_" data-uid="StarChart.StarCollection.SkippedLines*" data-overload></a>
+
+  <h3 id="StarChart_StarCollection_SkippedLines" data-uid="StarChart.StarCollection.SkippedLines">
+    <span dir="auto">SkippedLines</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/01Assignment1_AIprogramming_3DstarChart/StarChart/StarChart/StarCollection.cs/#L29"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Number of lines in the file that were skipped because they were blank or malformed.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int SkippedLines { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="StarChart_StarCollection_SourcePath_" data-uid="StarChart.StarCollection.SourcePath*" data-overload></a>
+
+  <h3 id="StarChart_StarCollection_SourcePath" data-uid="StarChart.StarCollection.SourcePath">
+    <span dir="auto">SourcePath</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/01Assignment1_AIprogramming_3DstarChart/StarChart/StarChart/StarCollection.cs/#L32"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Full path of the file the stars were loaded from.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string SourcePath { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="StarChart_StarCollection_Sun_" data-uid="StarChart.StarCollection.Sun*" data-overload></a>
+
+  <h3 id="StarChart_StarCollection_Sun" data-uid="StarChart.StarCollection.Sun">
+    <span dir="auto">Sun</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/01Assignment1_AIprogramming_3DstarChart/StarChart/StarChart/StarCollection.cs/#L42"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The Sun (HYG id 0), or null if it is not in the file.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Star? Sun { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="StarChart.Star.html">Star</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="StarChart_StarCollection_DistanceBetweenParsecs_" data-uid="StarChart.StarCollection.DistanceBetweenParsecs*" data-overload></a>
+
+  <h3 id="StarChart_StarCollection_DistanceBetweenParsecs_StarChart_Star_StarChart_Star_" data-uid="StarChart.StarCollection.DistanceBetweenParsecs(StarChart.Star,StarChart.Star)">
+    <span dir="auto">DistanceBetweenParsecs(Star, Star)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/01Assignment1_AIprogramming_3DstarChart/StarChart/StarChart/StarCollection.cs/#L120"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Straight-line distance between two stars in parsecs, using their X, Y, Z positions.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static double DistanceBetweenParsecs(Star a, Star b)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>a</code> <a class="xref" href="StarChart.Star.html">Star</a></dt>
+    <dd><p>First star.</p>
+</dd>
+    <dt><code>b</code> <a class="xref" href="StarChart.Star.html">Star</a></dt>
+    <dd><p>Second star.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+    <dd><p>Distance in parsecs.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="StarChart_StarCollection_FindByName_" data-uid="StarChart.StarCollection.FindByName*" data-overload></a>
+
+  <h3 id="StarChart_StarCollection_FindByName_System_String_" data-uid="StarChart.StarCollection.FindByName(System.String)">
+    <span dir="auto">FindByName(string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/01Assignment1_AIprogramming_3DstarChart/StarChart/StarChart/StarCollection.cs/#L111"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Finds a star by its display name (proper name or catalogue name), ignoring case.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Star? FindByName(string name)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Name to search for, e.g. &quot;Sirius&quot; or &quot;HD 224700&quot;.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="StarChart.Star.html">Star</a></dt>
+    <dd><p>The first matching star, or null if none matches.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="StarChart_StarCollection_GetEnumerator_" data-uid="StarChart.StarCollection.GetEnumerator*" data-overload></a>
+
+  <h3 id="StarChart_StarCollection_GetEnumerator" data-uid="StarChart.StarCollection.GetEnumerator">
+    <span dir="auto">GetEnumerator()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/01Assignment1_AIprogramming_3DstarChart/StarChart/StarChart/StarCollection.cs/#L142"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns an enumerator that iterates through the collection.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IEnumerator&lt;Star&gt; GetEnumerator()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerator-1">IEnumerator</a>&lt;<a class="xref" href="StarChart.Star.html">Star</a>&gt;</dt>
+    <dd><p>An enumerator that can be used to iterate through the collection.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="StarChart_StarCollection_Load_" data-uid="StarChart.StarCollection.Load*" data-overload></a>
+
+  <h3 id="StarChart_StarCollection_Load_System_String_" data-uid="StarChart.StarCollection.Load(System.String)">
+    <span dir="auto">Load(string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/01Assignment1_AIprogramming_3DstarChart/StarChart/StarChart/StarCollection.cs/#L59"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Loads stars from a HYG-format CSV file. The file is read once, line by line.
+Blank lines and lines with the wrong number of columns are skipped and counted.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static StarCollection Load(string path)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Path to the CSV file.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="StarChart.StarCollection.html">StarCollection</a></dt>
+    <dd><p>The loaded collection.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.filenotfoundexception">FileNotFoundException</a></dt>
+    <dd><p>The file does not exist.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.invaliddataexception">InvalidDataException</a></dt>
+    <dd><p>The file is empty or is missing required columns.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="StarChart_StarCollection_LoadDefault_" data-uid="StarChart.StarCollection.LoadDefault*" data-overload></a>
+
+  <h3 id="StarChart_StarCollection_LoadDefault" data-uid="StarChart.StarCollection.LoadDefault">
+    <span dir="auto">LoadDefault()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/01Assignment1_AIprogramming_3DstarChart/StarChart/StarChart/StarCollection.cs/#L48"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Loads stars from the default data file: Data\hyg_v42.csv next to the program.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static StarCollection LoadDefault()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="StarChart.StarCollection.html">StarCollection</a></dt>
+    <dd><p>The loaded collection.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="StarChart_StarCollection_NearestTo_" data-uid="StarChart.StarCollection.NearestTo*" data-overload></a>
+
+  <h3 id="StarChart_StarCollection_NearestTo_StarChart_Star_System_Int32_" data-uid="StarChart.StarCollection.NearestTo(StarChart.Star,System.Int32)">
+    <span dir="auto">NearestTo(Star, int)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/01Assignment1_AIprogramming_3DstarChart/StarChart/StarChart/StarCollection.cs/#L134"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Finds the stars closest to a given star, ignoring stars with an unknown distance.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;Star&gt; NearestTo(Star origin, int count)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>origin</code> <a class="xref" href="StarChart.Star.html">Star</a></dt>
+    <dd><p>The star to measure from.</p>
+</dd>
+    <dt><code>count</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>How many stars to return.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="StarChart.Star.html">Star</a>&gt;</dt>
+    <dd><p>The nearest stars, closest first.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

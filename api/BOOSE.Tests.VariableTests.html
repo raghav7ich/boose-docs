@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class VariableTests | Assignment Documentation </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class VariableTests | Assignment Documentation ">
+      
+      <meta name="description" content="Unit tests for int and real variables, assignment and expressions.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/new/feature6-documentation/apiSpec/new?filename=BOOSE_Tests_VariableTests.md&amp;value=---%0Auid%3A%20BOOSE.Tests.VariableTests%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Binay Kumar Chand - Advanced Software Engineering Portfolio">
+            Binay Kumar Chand - Advanced Software Engineering Portfolio
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BOOSE.Tests.VariableTests">
+
+
+
+  <h1 id="BOOSE_Tests_VariableTests" data-uid="BOOSE.Tests.VariableTests" class="text-break">
+    <span dir="auto">Class VariableTests</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/VariableTests.cs/#L10"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BOOSE</span>.<a class="xref" href="BOOSE.Tests.html">Tests</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BOOSE.Tests.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Unit tests for int and real variables, assignment and expressions.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestClass]
+public class VariableTests</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">VariableTests</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BOOSE_Tests_VariableTests_Assign_UndeclaredVariable_ThrowsParserException_" data-uid="BOOSE.Tests.VariableTests.Assign_UndeclaredVariable_ThrowsParserException*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_VariableTests_Assign_UndeclaredVariable_ThrowsParserException" data-uid="BOOSE.Tests.VariableTests.Assign_UndeclaredVariable_ThrowsParserException">
+    <span dir="auto">Assign_UndeclaredVariable_ThrowsParserException()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/VariableTests.cs/#L149"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\VariableTests.cs&quot;, 149)]
+public void Assign_UndeclaredVariable_ThrowsParserException()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_VariableTests_Assignment_CanUseItsOwnValue_" data-uid="BOOSE.Tests.VariableTests.Assignment_CanUseItsOwnValue*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_VariableTests_Assignment_CanUseItsOwnValue" data-uid="BOOSE.Tests.VariableTests.Assignment_CanUseItsOwnValue">
+    <span dir="auto">Assignment_CanUseItsOwnValue()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/VariableTests.cs/#L72"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\VariableTests.cs&quot;, 72)]
+public void Assignment_CanUseItsOwnValue()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_VariableTests_Assignment_UsesOtherVariables_" data-uid="BOOSE.Tests.VariableTests.Assignment_UsesOtherVariables*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_VariableTests_Assignment_UsesOtherVariables" data-uid="BOOSE.Tests.VariableTests.Assignment_UsesOtherVariables">
+    <span dir="auto">Assignment_UsesOtherVariables()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/VariableTests.cs/#L65"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\VariableTests.cs&quot;, 65)]
+public void Assignment_UsesOtherVariables()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_VariableTests_BadExpression_ThrowsStoredProgramException_" data-uid="BOOSE.Tests.VariableTests.BadExpression_ThrowsStoredProgramException*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_VariableTests_BadExpression_ThrowsStoredProgramException" data-uid="BOOSE.Tests.VariableTests.BadExpression_ThrowsStoredProgramException">
+    <span dir="auto">BadExpression_ThrowsStoredProgramException()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/VariableTests.cs/#L168"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\VariableTests.cs&quot;, 168)]
+public void BadExpression_ThrowsStoredProgramException()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_VariableTests_Cleanup_" data-uid="BOOSE.Tests.VariableTests.Cleanup*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_VariableTests_Cleanup" data-uid="BOOSE.Tests.VariableTests.Cleanup">
+    <span dir="auto">Cleanup()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/VariableTests.cs/#L25"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestCleanup]
+public void Cleanup()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_VariableTests_Declare_InvalidName_ThrowsParserException_" data-uid="BOOSE.Tests.VariableTests.Declare_InvalidName_ThrowsParserException*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_VariableTests_Declare_InvalidName_ThrowsParserException" data-uid="BOOSE.Tests.VariableTests.Declare_InvalidName_ThrowsParserException">
+    <span dir="auto">Declare_InvalidName_ThrowsParserException()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/VariableTests.cs/#L131"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\VariableTests.cs&quot;, 131)]
+public void Declare_InvalidName_ThrowsParserException()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_VariableTests_Declare_MissingName_ThrowsParserException_" data-uid="BOOSE.Tests.VariableTests.Declare_MissingName_ThrowsParserException*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_VariableTests_Declare_MissingName_ThrowsParserException" data-uid="BOOSE.Tests.VariableTests.Declare_MissingName_ThrowsParserException">
+    <span dir="auto">Declare_MissingName_ThrowsParserException()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/VariableTests.cs/#L137"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\VariableTests.cs&quot;, 137)]
+public void Declare_MissingName_ThrowsParserException()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_VariableTests_Declare_MissingValueAfterEquals_ThrowsParserException_" data-uid="BOOSE.Tests.VariableTests.Declare_MissingValueAfterEquals_ThrowsParserException*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_VariableTests_Declare_MissingValueAfterEquals_ThrowsParserException" data-uid="BOOSE.Tests.VariableTests.Declare_MissingValueAfterEquals_ThrowsParserException">
+    <span dir="auto">Declare_MissingValueAfterEquals_ThrowsParserException()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/VariableTests.cs/#L143"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\VariableTests.cs&quot;, 143)]
+public void Declare_MissingValueAfterEquals_ThrowsParserException()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_VariableTests_Declare_SameNameTwice_ThrowsParserException_" data-uid="BOOSE.Tests.VariableTests.Declare_SameNameTwice_ThrowsParserException*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_VariableTests_Declare_SameNameTwice_ThrowsParserException" data-uid="BOOSE.Tests.VariableTests.Declare_SameNameTwice_ThrowsParserException">
+    <span dir="auto">Declare_SameNameTwice_ThrowsParserException()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/VariableTests.cs/#L125"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\VariableTests.cs&quot;, 125)]
+public void Declare_SameNameTwice_ThrowsParserException()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_VariableTests_DivisionByZero_ThrowsStoredProgramException_" data-uid="BOOSE.Tests.VariableTests.DivisionByZero_ThrowsStoredProgramException*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_VariableTests_DivisionByZero_ThrowsStoredProgramException" data-uid="BOOSE.Tests.VariableTests.DivisionByZero_ThrowsStoredProgramException">
+    <span dir="auto">DivisionByZero_ThrowsStoredProgramException()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/VariableTests.cs/#L162"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\VariableTests.cs&quot;, 162)]
+public void DivisionByZero_ThrowsStoredProgramException()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_VariableTests_Expression_MultiplyBeforeAdd_AndBrackets_" data-uid="BOOSE.Tests.VariableTests.Expression_MultiplyBeforeAdd_AndBrackets*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_VariableTests_Expression_MultiplyBeforeAdd_AndBrackets" data-uid="BOOSE.Tests.VariableTests.Expression_MultiplyBeforeAdd_AndBrackets">
+    <span dir="auto">Expression_MultiplyBeforeAdd_AndBrackets()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/VariableTests.cs/#L79"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\VariableTests.cs&quot;, 79)]
+public void Expression_MultiplyBeforeAdd_AndBrackets()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_VariableTests_Int_DecimalValue_IsRounded_" data-uid="BOOSE.Tests.VariableTests.Int_DecimalValue_IsRounded*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_VariableTests_Int_DecimalValue_IsRounded" data-uid="BOOSE.Tests.VariableTests.Int_DecimalValue_IsRounded">
+    <span dir="auto">Int_DecimalValue_IsRounded()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/VariableTests.cs/#L51"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\VariableTests.cs&quot;, 51)]
+public void Int_DecimalValue_IsRounded()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_VariableTests_Int_WithoutValue_IsZero_" data-uid="BOOSE.Tests.VariableTests.Int_WithoutValue_IsZero*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_VariableTests_Int_WithoutValue_IsZero" data-uid="BOOSE.Tests.VariableTests.Int_WithoutValue_IsZero">
+    <span dir="auto">Int_WithoutValue_IsZero()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/VariableTests.cs/#L44"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\VariableTests.cs&quot;, 44)]
+public void Int_WithoutValue_IsZero()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_VariableTests_Int_WithValue_StoresValue_" data-uid="BOOSE.Tests.VariableTests.Int_WithValue_StoresValue*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_VariableTests_Int_WithValue_StoresValue" data-uid="BOOSE.Tests.VariableTests.Int_WithValue_StoresValue">
+    <span dir="auto">Int_WithValue_StoresValue()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/VariableTests.cs/#L37"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\VariableTests.cs&quot;, 37)]
+public void Int_WithValue_StoresValue()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_VariableTests_Real_ExpressionWithVariables_" data-uid="BOOSE.Tests.VariableTests.Real_ExpressionWithVariables*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_VariableTests_Real_ExpressionWithVariables" data-uid="BOOSE.Tests.VariableTests.Real_ExpressionWithVariables">
+    <span dir="auto">Real_ExpressionWithVariables()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/VariableTests.cs/#L88"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\VariableTests.cs&quot;, 88)]
+public void Real_ExpressionWithVariables()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_VariableTests_Real_WithValue_StoresDecimal_" data-uid="BOOSE.Tests.VariableTests.Real_WithValue_StoresDecimal*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_VariableTests_Real_WithValue_StoresDecimal" data-uid="BOOSE.Tests.VariableTests.Real_WithValue_StoresDecimal">
+    <span dir="auto">Real_WithValue_StoresDecimal()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/VariableTests.cs/#L58"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\VariableTests.cs&quot;, 58)]
+public void Real_WithValue_StoresDecimal()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_VariableTests_Setup_" data-uid="BOOSE.Tests.VariableTests.Setup*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_VariableTests_Setup" data-uid="BOOSE.Tests.VariableTests.Setup">
+    <span dir="auto">Setup()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/VariableTests.cs/#L17"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestInitialize]
+public void Setup()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_VariableTests_UndeclaredVariableInExpression_ThrowsStoredProgramException_" data-uid="BOOSE.Tests.VariableTests.UndeclaredVariableInExpression_ThrowsStoredProgramException*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_VariableTests_UndeclaredVariableInExpression_ThrowsStoredProgramException" data-uid="BOOSE.Tests.VariableTests.UndeclaredVariableInExpression_ThrowsStoredProgramException">
+    <span dir="auto">UndeclaredVariableInExpression_ThrowsStoredProgramException()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/VariableTests.cs/#L155"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\VariableTests.cs&quot;, 155)]
+public void UndeclaredVariableInExpression_ThrowsStoredProgramException()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_VariableTests_Variable_CanBeUsedInDrawingCommands_" data-uid="BOOSE.Tests.VariableTests.Variable_CanBeUsedInDrawingCommands*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_VariableTests_Variable_CanBeUsedInDrawingCommands" data-uid="BOOSE.Tests.VariableTests.Variable_CanBeUsedInDrawingCommands">
+    <span dir="auto">Variable_CanBeUsedInDrawingCommands()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/VariableTests.cs/#L95"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\VariableTests.cs&quot;, 95)]
+public void Variable_CanBeUsedInDrawingCommands()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_VariableTests_Variable_ExpressionInDrawingCommand_" data-uid="BOOSE.Tests.VariableTests.Variable_ExpressionInDrawingCommand*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_VariableTests_Variable_ExpressionInDrawingCommand" data-uid="BOOSE.Tests.VariableTests.Variable_ExpressionInDrawingCommand">
+    <span dir="auto">Variable_ExpressionInDrawingCommand()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/VariableTests.cs/#L103"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\VariableTests.cs&quot;, 103)]
+public void Variable_ExpressionInDrawingCommand()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_VariableTests_Variable_NamesAreNotCaseSensitive_" data-uid="BOOSE.Tests.VariableTests.Variable_NamesAreNotCaseSensitive*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_VariableTests_Variable_NamesAreNotCaseSensitive" data-uid="BOOSE.Tests.VariableTests.Variable_NamesAreNotCaseSensitive">
+    <span dir="auto">Variable_NamesAreNotCaseSensitive()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/VariableTests.cs/#L118"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\VariableTests.cs&quot;, 118)]
+public void Variable_NamesAreNotCaseSensitive()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_VariableTests_Write_Expression_IsEvaluated_" data-uid="BOOSE.Tests.VariableTests.Write_Expression_IsEvaluated*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_VariableTests_Write_Expression_IsEvaluated" data-uid="BOOSE.Tests.VariableTests.Write_Expression_IsEvaluated">
+    <span dir="auto">Write_Expression_IsEvaluated()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/VariableTests.cs/#L111"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\VariableTests.cs&quot;, 111)]
+public void Write_Expression_IsEvaluated()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

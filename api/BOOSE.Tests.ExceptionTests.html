@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class ExceptionTests | Assignment Documentation </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class ExceptionTests | Assignment Documentation ">
+      
+      <meta name="description" content="Unit tests that each kind of BOOSE exception is caught and reported with the right category, and for my own exceptions BooseRunTimeException and EndlessLoopException.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/new/feature6-documentation/apiSpec/new?filename=BOOSE_Tests_ExceptionTests.md&amp;value=---%0Auid%3A%20BOOSE.Tests.ExceptionTests%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Binay Kumar Chand - Advanced Software Engineering Portfolio">
+            Binay Kumar Chand - Advanced Software Engineering Portfolio
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BOOSE.Tests.ExceptionTests">
+
+
+
+  <h1 id="BOOSE_Tests_ExceptionTests" data-uid="BOOSE.Tests.ExceptionTests" class="text-break">
+    <span dir="auto">Class ExceptionTests</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/ExceptionTests.cs/#L11"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BOOSE</span>.<a class="xref" href="BOOSE.Tests.html">Tests</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BOOSE.Tests.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Unit tests that each kind of BOOSE exception is caught and reported with the right category,
+and for my own exceptions BooseRunTimeException and EndlessLoopException.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestClass]
+public class ExceptionTests</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">ExceptionTests</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BOOSE_Tests_ExceptionTests_ArrayOutOfBounds_IsCaughtAsVarException_" data-uid="BOOSE.Tests.ExceptionTests.ArrayOutOfBounds_IsCaughtAsVarException*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_ExceptionTests_ArrayOutOfBounds_IsCaughtAsVarException" data-uid="BOOSE.Tests.ExceptionTests.ArrayOutOfBounds_IsCaughtAsVarException">
+    <span dir="auto">ArrayOutOfBounds_IsCaughtAsVarException()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/ExceptionTests.cs/#L92"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\ExceptionTests.cs&quot;, 92)]
+public void ArrayOutOfBounds_IsCaughtAsVarException()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_ExceptionTests_BadColour_IsCaughtAsCanvasException_" data-uid="BOOSE.Tests.ExceptionTests.BadColour_IsCaughtAsCanvasException*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_ExceptionTests_BadColour_IsCaughtAsCanvasException" data-uid="BOOSE.Tests.ExceptionTests.BadColour_IsCaughtAsCanvasException">
+    <span dir="auto">BadColour_IsCaughtAsCanvasException()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/ExceptionTests.cs/#L85"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\ExceptionTests.cs&quot;, 85)]
+public void BadColour_IsCaughtAsCanvasException()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_ExceptionTests_Cleanup_" data-uid="BOOSE.Tests.ExceptionTests.Cleanup*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_ExceptionTests_Cleanup" data-uid="BOOSE.Tests.ExceptionTests.Cleanup">
+    <span dir="auto">Cleanup()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/ExceptionTests.cs/#L26"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestCleanup]
+public void Cleanup()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_ExceptionTests_DivisionByZero_IsCaughtAsVarException_" data-uid="BOOSE.Tests.ExceptionTests.DivisionByZero_IsCaughtAsVarException*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_ExceptionTests_DivisionByZero_IsCaughtAsVarException" data-uid="BOOSE.Tests.ExceptionTests.DivisionByZero_IsCaughtAsVarException">
+    <span dir="auto">DivisionByZero_IsCaughtAsVarException()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/ExceptionTests.cs/#L102"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\ExceptionTests.cs&quot;, 102)]
+public void DivisionByZero_IsCaughtAsVarException()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_ExceptionTests_DuplicateVariable_IsCaughtAsStoredProgramException_" data-uid="BOOSE.Tests.ExceptionTests.DuplicateVariable_IsCaughtAsStoredProgramException*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_ExceptionTests_DuplicateVariable_IsCaughtAsStoredProgramException" data-uid="BOOSE.Tests.ExceptionTests.DuplicateVariable_IsCaughtAsStoredProgramException">
+    <span dir="auto">DuplicateVariable_IsCaughtAsStoredProgramException()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/ExceptionTests.cs/#L58"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\ExceptionTests.cs&quot;, 58)]
+public void DuplicateVariable_IsCaughtAsStoredProgramException()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_ExceptionTests_EndlessWhile_ThrowsEndlessLoopException_" data-uid="BOOSE.Tests.ExceptionTests.EndlessWhile_ThrowsEndlessLoopException*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_ExceptionTests_EndlessWhile_ThrowsEndlessLoopException" data-uid="BOOSE.Tests.ExceptionTests.EndlessWhile_ThrowsEndlessLoopException">
+    <span dir="auto">EndlessWhile_ThrowsEndlessLoopException()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/ExceptionTests.cs/#L111"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\ExceptionTests.cs&quot;, 111)]
+public void EndlessWhile_ThrowsEndlessLoopException()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_ExceptionTests_MethodCallingItself_ThrowsEndlessLoopException_" data-uid="BOOSE.Tests.ExceptionTests.MethodCallingItself_ThrowsEndlessLoopException*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_ExceptionTests_MethodCallingItself_ThrowsEndlessLoopException" data-uid="BOOSE.Tests.ExceptionTests.MethodCallingItself_ThrowsEndlessLoopException">
+    <span dir="auto">MethodCallingItself_ThrowsEndlessLoopException()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/ExceptionTests.cs/#L120"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\ExceptionTests.cs&quot;, 120)]
+public void MethodCallingItself_ThrowsEndlessLoopException()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_ExceptionTests_MyExceptions_ExtendTheBooseHierarchy_" data-uid="BOOSE.Tests.ExceptionTests.MyExceptions_ExtendTheBooseHierarchy*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_ExceptionTests_MyExceptions_ExtendTheBooseHierarchy" data-uid="BOOSE.Tests.ExceptionTests.MyExceptions_ExtendTheBooseHierarchy">
+    <span dir="auto">MyExceptions_ExtendTheBooseHierarchy()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/ExceptionTests.cs/#L129"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\ExceptionTests.cs&quot;, 129)]
+public void MyExceptions_ExtendTheBooseHierarchy()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_ExceptionTests_OffCanvas_IsCaughtAsCanvasException_" data-uid="BOOSE.Tests.ExceptionTests.OffCanvas_IsCaughtAsCanvasException*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_ExceptionTests_OffCanvas_IsCaughtAsCanvasException" data-uid="BOOSE.Tests.ExceptionTests.OffCanvas_IsCaughtAsCanvasException">
+    <span dir="auto">OffCanvas_IsCaughtAsCanvasException()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/ExceptionTests.cs/#L76"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\ExceptionTests.cs&quot;, 76)]
+public void OffCanvas_IsCaughtAsCanvasException()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_ExceptionTests_Setup_" data-uid="BOOSE.Tests.ExceptionTests.Setup*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_ExceptionTests_Setup" data-uid="BOOSE.Tests.ExceptionTests.Setup">
+    <span dir="auto">Setup()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/ExceptionTests.cs/#L18"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestInitialize]
+public void Setup()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_ExceptionTests_SeveralKindsOfSyntaxError_AreAllReported_" data-uid="BOOSE.Tests.ExceptionTests.SeveralKindsOfSyntaxError_AreAllReported*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_ExceptionTests_SeveralKindsOfSyntaxError_AreAllReported" data-uid="BOOSE.Tests.ExceptionTests.SeveralKindsOfSyntaxError_AreAllReported">
+    <span dir="auto">SeveralKindsOfSyntaxError_AreAllReported()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/ExceptionTests.cs/#L65"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\ExceptionTests.cs&quot;, 65)]
+public void SeveralKindsOfSyntaxError_AreAllReported()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_ExceptionTests_UndeclaredVariable_IsCaughtAsVarException_" data-uid="BOOSE.Tests.ExceptionTests.UndeclaredVariable_IsCaughtAsVarException*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_ExceptionTests_UndeclaredVariable_IsCaughtAsVarException" data-uid="BOOSE.Tests.ExceptionTests.UndeclaredVariable_IsCaughtAsVarException">
+    <span dir="auto">UndeclaredVariable_IsCaughtAsVarException()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/ExceptionTests.cs/#L51"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\ExceptionTests.cs&quot;, 51)]
+public void UndeclaredVariable_IsCaughtAsVarException()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_ExceptionTests_UnknownCommand_IsCaughtAsFactoryException_" data-uid="BOOSE.Tests.ExceptionTests.UnknownCommand_IsCaughtAsFactoryException*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_ExceptionTests_UnknownCommand_IsCaughtAsFactoryException" data-uid="BOOSE.Tests.ExceptionTests.UnknownCommand_IsCaughtAsFactoryException">
+    <span dir="auto">UnknownCommand_IsCaughtAsFactoryException()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/ExceptionTests.cs/#L37"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\ExceptionTests.cs&quot;, 37)]
+public void UnknownCommand_IsCaughtAsFactoryException()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_ExceptionTests_WrongParameters_IsCaughtAsCommandException_" data-uid="BOOSE.Tests.ExceptionTests.WrongParameters_IsCaughtAsCommandException*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_ExceptionTests_WrongParameters_IsCaughtAsCommandException" data-uid="BOOSE.Tests.ExceptionTests.WrongParameters_IsCaughtAsCommandException">
+    <span dir="auto">WrongParameters_IsCaughtAsCommandException()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/ExceptionTests.cs/#L44"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\ExceptionTests.cs&quot;, 44)]
+public void WrongParameters_IsCaughtAsCommandException()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

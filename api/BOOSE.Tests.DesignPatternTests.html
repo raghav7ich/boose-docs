@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class DesignPatternTests | Assignment Documentation </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class DesignPatternTests | Assignment Documentation ">
+      
+      <meta name="description" content="Unit tests for the Singleton (BooseSettings) and the two factories (CommandFactory, VariableFactory).">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/new/feature6-documentation/apiSpec/new?filename=BOOSE_Tests_DesignPatternTests.md&amp;value=---%0Auid%3A%20BOOSE.Tests.DesignPatternTests%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Binay Kumar Chand - Advanced Software Engineering Portfolio">
+            Binay Kumar Chand - Advanced Software Engineering Portfolio
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BOOSE.Tests.DesignPatternTests">
+
+
+
+  <h1 id="BOOSE_Tests_DesignPatternTests" data-uid="BOOSE.Tests.DesignPatternTests" class="text-break">
+    <span dir="auto">Class DesignPatternTests</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/DesignPatternTests.cs/#L9"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BOOSE</span>.<a class="xref" href="BOOSE.Tests.html">Tests</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BOOSE.Tests.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Unit tests for the Singleton (BooseSettings) and the two factories (CommandFactory, VariableFactory).</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestClass]
+public class DesignPatternTests</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">DesignPatternTests</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BOOSE_Tests_DesignPatternTests_Cleanup_" data-uid="BOOSE.Tests.DesignPatternTests.Cleanup*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_DesignPatternTests_Cleanup" data-uid="BOOSE.Tests.DesignPatternTests.Cleanup">
+    <span dir="auto">Cleanup()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/DesignPatternTests.cs/#L17"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestCleanup]
+public void Cleanup()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_DesignPatternTests_CommandFactory_IsNotCaseSensitive_" data-uid="BOOSE.Tests.DesignPatternTests.CommandFactory_IsNotCaseSensitive*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_DesignPatternTests_CommandFactory_IsNotCaseSensitive" data-uid="BOOSE.Tests.DesignPatternTests.CommandFactory_IsNotCaseSensitive">
+    <span dir="auto">CommandFactory_IsNotCaseSensitive()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/DesignPatternTests.cs/#L101"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\DesignPatternTests.cs&quot;, 101)]
+public void CommandFactory_IsNotCaseSensitive()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_DesignPatternTests_CommandFactory_MakesANewObjectEachTime_" data-uid="BOOSE.Tests.DesignPatternTests.CommandFactory_MakesANewObjectEachTime*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_DesignPatternTests_CommandFactory_MakesANewObjectEachTime" data-uid="BOOSE.Tests.DesignPatternTests.CommandFactory_MakesANewObjectEachTime">
+    <span dir="auto">CommandFactory_MakesANewObjectEachTime()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/DesignPatternTests.cs/#L107"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\DesignPatternTests.cs&quot;, 107)]
+public void CommandFactory_MakesANewObjectEachTime()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_DesignPatternTests_CommandFactory_MakesTheRightClass_" data-uid="BOOSE.Tests.DesignPatternTests.CommandFactory_MakesTheRightClass*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_DesignPatternTests_CommandFactory_MakesTheRightClass" data-uid="BOOSE.Tests.DesignPatternTests.CommandFactory_MakesTheRightClass">
+    <span dir="auto">CommandFactory_MakesTheRightClass()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/DesignPatternTests.cs/#L91"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\DesignPatternTests.cs&quot;, 91)]
+public void CommandFactory_MakesTheRightClass()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_DesignPatternTests_CommandFactory_UnknownCommand_ThrowsFactoryException_" data-uid="BOOSE.Tests.DesignPatternTests.CommandFactory_UnknownCommand_ThrowsFactoryException*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_DesignPatternTests_CommandFactory_UnknownCommand_ThrowsFactoryException" data-uid="BOOSE.Tests.DesignPatternTests.CommandFactory_UnknownCommand_ThrowsFactoryException">
+    <span dir="auto">CommandFactory_UnknownCommand_ThrowsFactoryException()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/DesignPatternTests.cs/#L114"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\DesignPatternTests.cs&quot;, 114)]
+public void CommandFactory_UnknownCommand_ThrowsFactoryException()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_DesignPatternTests_Setup_" data-uid="BOOSE.Tests.DesignPatternTests.Setup*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_DesignPatternTests_Setup" data-uid="BOOSE.Tests.DesignPatternTests.Setup">
+    <span dir="auto">Setup()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/DesignPatternTests.cs/#L14"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestInitialize]
+public void Setup()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_DesignPatternTests_Singleton_AlwaysReturnsTheSameInstance_" data-uid="BOOSE.Tests.DesignPatternTests.Singleton_AlwaysReturnsTheSameInstance*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_DesignPatternTests_Singleton_AlwaysReturnsTheSameInstance" data-uid="BOOSE.Tests.DesignPatternTests.Singleton_AlwaysReturnsTheSameInstance">
+    <span dir="auto">Singleton_AlwaysReturnsTheSameInstance()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/DesignPatternTests.cs/#L26"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\DesignPatternTests.cs&quot;, 26)]
+public void Singleton_AlwaysReturnsTheSameInstance()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_DesignPatternTests_Singleton_HasNoPublicConstructor_" data-uid="BOOSE.Tests.DesignPatternTests.Singleton_HasNoPublicConstructor*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_DesignPatternTests_Singleton_HasNoPublicConstructor" data-uid="BOOSE.Tests.DesignPatternTests.Singleton_HasNoPublicConstructor">
+    <span dir="auto">Singleton_HasNoPublicConstructor()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/DesignPatternTests.cs/#L32"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\DesignPatternTests.cs&quot;, 32)]
+public void Singleton_HasNoPublicConstructor()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_DesignPatternTests_Singleton_LimitStopsEndlessLoop_" data-uid="BOOSE.Tests.DesignPatternTests.Singleton_LimitStopsEndlessLoop*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_DesignPatternTests_Singleton_LimitStopsEndlessLoop" data-uid="BOOSE.Tests.DesignPatternTests.Singleton_LimitStopsEndlessLoop">
+    <span dir="auto">Singleton_LimitStopsEndlessLoop()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/DesignPatternTests.cs/#L50"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\DesignPatternTests.cs&quot;, 50)]
+public void Singleton_LimitStopsEndlessLoop()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_DesignPatternTests_Singleton_NewProgramsTakeTheirLimitsFromIt_" data-uid="BOOSE.Tests.DesignPatternTests.Singleton_NewProgramsTakeTheirLimitsFromIt*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_DesignPatternTests_Singleton_NewProgramsTakeTheirLimitsFromIt" data-uid="BOOSE.Tests.DesignPatternTests.Singleton_NewProgramsTakeTheirLimitsFromIt">
+    <span dir="auto">Singleton_NewProgramsTakeTheirLimitsFromIt()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/DesignPatternTests.cs/#L38"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\DesignPatternTests.cs&quot;, 38)]
+public void Singleton_NewProgramsTakeTheirLimitsFromIt()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_DesignPatternTests_VariableFactory_MakesIntAndReal_" data-uid="BOOSE.Tests.DesignPatternTests.VariableFactory_MakesIntAndReal*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_DesignPatternTests_VariableFactory_MakesIntAndReal" data-uid="BOOSE.Tests.DesignPatternTests.VariableFactory_MakesIntAndReal">
+    <span dir="auto">VariableFactory_MakesIntAndReal()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/DesignPatternTests.cs/#L64"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\DesignPatternTests.cs&quot;, 64)]
+public void VariableFactory_MakesIntAndReal()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_DesignPatternTests_VariableFactory_MakesNamedVariableWithValue_" data-uid="BOOSE.Tests.DesignPatternTests.VariableFactory_MakesNamedVariableWithValue*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_DesignPatternTests_VariableFactory_MakesNamedVariableWithValue" data-uid="BOOSE.Tests.DesignPatternTests.VariableFactory_MakesNamedVariableWithValue">
+    <span dir="auto">VariableFactory_MakesNamedVariableWithValue()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/DesignPatternTests.cs/#L78"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\DesignPatternTests.cs&quot;, 78)]
+public void VariableFactory_MakesNamedVariableWithValue()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_DesignPatternTests_VariableFactory_UnknownType_ThrowsFactoryException_" data-uid="BOOSE.Tests.DesignPatternTests.VariableFactory_UnknownType_ThrowsFactoryException*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_DesignPatternTests_VariableFactory_UnknownType_ThrowsFactoryException" data-uid="BOOSE.Tests.DesignPatternTests.VariableFactory_UnknownType_ThrowsFactoryException">
+    <span dir="auto">VariableFactory_UnknownType_ThrowsFactoryException()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/DesignPatternTests.cs/#L72"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\DesignPatternTests.cs&quot;, 72)]
+public void VariableFactory_UnknownType_ThrowsFactoryException()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

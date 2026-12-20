@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>AI Domain Expert Log – Assignment 1: 3D Star Chart | Assignment Documentation </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="AI Domain Expert Log – Assignment 1: 3D Star Chart | Assignment Documentation ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/01Assignment1_AIprogramming_3DstarChart/AI_domainExpert_log.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Binay Kumar Chand - Advanced Software Engineering Portfolio">
+            Binay Kumar Chand - Advanced Software Engineering Portfolio
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="ai-domain-expert-log--assignment-1-3d-star-chart">AI Domain Expert Log – Assignment 1: 3D Star Chart</h1>
+
+<p>AI used: Claude (Anthropic) via claude.ai (web, cloud LLM)</p>
+<p>This log records my prompts about the astronomy domain (star catalogues, spectral classes, distances, star naming), kept separate from the programming log.</p>
+<hr>
+<h2 id="entry-1--06112026-1946--how-are-stars-without-proper-names-identified">Entry 1 – 06/11/2026 19:46 – How are stars without proper names identified?</h2>
+<p><strong>Prompt:</strong>
+Only 499 of the 119,626 stars in HYG have a proper name. How are the other stars named, and which catalogue names are most recognised?</p>
+<p><strong>Prompt:</strong></p>
+<p>Most stars are known by catalogue IDs. From most to least recognised:</p>
+<ol>
+<li><strong>Bayer/Flamsteed</strong> – e.g. &quot;9 Alp CMa&quot; (Flamsteed number 9, Greek letter Alpha, constellation Canis Major). Used for brighter naked-eye stars.</li>
+<li><strong>Gliese</strong> – e.g. &quot;Gl 551&quot;. Catalogue of nearby stars.</li>
+<li><strong>Henry Draper (HD)</strong> – e.g. &quot;HD 224700&quot;. Large catalogue of stars with spectra.</li>
+<li><strong>Hipparcos (HIP)</strong> – e.g. &quot;HIP 1&quot;. From the Hipparcos satellite mission.</li>
+<li><strong>Harvard Revised (HR)</strong> – e.g. &quot;HR 15&quot;. Bright Star Catalogue numbers.</li>
+</ol>
+<p><strong>What I learned / checked:</strong></p>
+<p>Sirius has a proper name, but it also appears in every catalogue: Bayer &quot;α CMa&quot; (Alpha Canis Majoris), Flamsteed &quot;9 CMa&quot;, Gliese &quot;GJ 244&quot;, Henry Draper &quot;HD 48915&quot;, Hipparcos &quot;HIP 32349&quot; and Harvard Revised &quot;HR 2491&quot;. So one star can have many catalogue names, and the program needs a priority order to pick one. The sources also give Sirius's distance as 8.6 light years, which matches what my program calculated from the HYG data.</p>
+<p>Sources:</p>
+<ul>
+<li>Wikipedia, &quot;List of stars in Canis Major&quot;: <a href="https://en.wikipedia.org/wiki/List_of_stars_in_Canis_Major">https://en.wikipedia.org/wiki/List_of_stars_in_Canis_Major</a></li>
+<li>ESA Hipparcos, &quot;150 brightest stars&quot; table: <a href="https://www.cosmos.esa.int/documents/532822/553347/table365-new.pdf">https://www.cosmos.esa.int/documents/532822/553347/table365-new.pdf</a></li>
+<li>TheSkyLive, Sirius: <a href="https://theskylive.com/sky/stars/sirius-alpha-canis-majoris-star">https://theskylive.com/sky/stars/sirius-alpha-canis-majoris-star</a></li>
+</ul>
+<h2 id="entry-2---06112026-2205---spectral-classes-and-star-colours">Entry 2 - 06/11/2026 22:05 - Spectral classes and star colours</h2>
+<p><strong>Prompt:</strong></p>
+<p>lets start now 2c (Feature 2c: render stars in spectral class colour)</p>
+<p><strong>Response:</strong></p>
+<p>A star's spectral class depends on its surface temperature, and that sets its colour:</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Temperature</th>
+<th>Real colour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O</td>
+<td>hottest, over 30,000 K</td>
+<td>blue</td>
+</tr>
+<tr>
+<td>B</td>
+<td>10,000 - 30,000 K</td>
+<td>blue-white</td>
+</tr>
+<tr>
+<td>A</td>
+<td>7,500 - 10,000 K</td>
+<td>white</td>
+</tr>
+<tr>
+<td>F</td>
+<td>6,000 - 7,500 K</td>
+<td>yellow-white</td>
+</tr>
+<tr>
+<td>G</td>
+<td>5,200 - 6,000 K (the Sun is G2)</td>
+<td>yellow</td>
+</tr>
+<tr>
+<td>K</td>
+<td>3,700 - 5,200 K</td>
+<td>orange</td>
+</tr>
+<tr>
+<td>M</td>
+<td>coolest, under 3,700 K</td>
+<td>red</td>
+</tr>
+</tbody>
+</table>
+<p>Real star colours are all very close to white, so they would be hard to tell apart on screen. The program uses stronger chart colours instead. Most nearby stars are cool M and K dwarfs, so the chart should be mostly red and orange.</p>
+<p><strong>What I learned / checked:</strong></p>
+<p>My program's results matched this: within 30 parsecs there were no O stars, only 6 B stars, and the biggest groups were M (1,558) and K (949). The Sun (Sol) is class G2V in the HYG data, which fits the table. 587 stars had no class the program recognised, so I need to find out what spectral types those stars have in the CSV (for example white dwarfs, which start with &quot;D&quot;).</p>
+<h2 id="entry-3---06112026-2333---bearing-and-path-between-stars-equatorial-coordinates">Entry 3 - 06/11/2026 23:33 - Bearing and path between stars (equatorial coordinates)</h2>
+<p><strong>Prompt:</strong></p>
+<p>now go next step (Feature 3e: list distance in light years, bearing in degrees and path in degrees)</p>
+<p><strong>Response:</strong></p>
+<p>HYG's X, Y, Z positions use the equatorial coordinate system, in parsecs, with the Sun at the origin: +X points towards right ascension 0h, +Y towards right ascension 6h, and +Z towards the north celestial pole. Bearing can be defined as the left/right angle (0 to 360 degrees) in the X-Y plane, and path as the up/down angle (-90 to +90 degrees) above or below that plane. Seen from the Sun, bearing is the same as the star's right ascension converted to degrees (1 hour = 15 degrees), and path is the same as its declination.</p>
+<p><strong>What I learned / checked:</strong></p>
+<p>I checked my program's values from Sol against the known positions of the stars: Proxima Centauri (RA 14h 30m = 217 degrees, Dec -63 degrees), Sirius (RA 6h 45m = 101 degrees, Dec -17 degrees) and Barnard's Star (RA 17h 58m = 269 degrees, Dec +5 degrees). My program showed 217/-63, 101/-17 and 269/+5, so the calculation is correct. From any other star the bearing and path are measured the same way, just with that star at the centre.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

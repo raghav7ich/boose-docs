@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Namespace BOOSE.BOOSEarchitecture | Assignment Documentation </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Namespace BOOSE.BOOSEarchitecture | Assignment Documentation ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Binay Kumar Chand - Advanced Software Engineering Portfolio">
+            Binay Kumar Chand - Advanced Software Engineering Portfolio
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BOOSE.BOOSEarchitecture">
+
+  <h1 id="BOOSE_BOOSEarchitecture" data-uid="BOOSE.BOOSEarchitecture" class="text-break">Namespace BOOSE.BOOSEarchitecture</h1>
+  <div class="markdown level0 summary"></div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="markdown level0 remarks"></div>
+
+    <h3 id="classes">
+Classes
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSE.BOOSEarchitecture.BooseSettings.html">BooseSettings</a></dt>
+      <dd><p>Singleton pattern: the one set of settings for the whole interpreter, such as the limits that stop
+endless loops. There is only ever one instance (<a class="xref" href="BOOSE.BOOSEarchitecture.BooseSettings.html#BOOSE_BOOSEarchitecture_BooseSettings_Instance">Instance</a>); the constructor is private,
+so no other code can make a second, different set of settings. Every new <a class="xref" href="BOOSE.BOOSEarchitecture.StoredProgram.html">StoredProgram</a>
+takes its limits from here, so changing a setting changes it for every program in one place.
+The instance is created the first time it is used, and <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.lazy-1">Lazy&lt;T&gt;</a> makes that thread-safe.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSE.BOOSEarchitecture.CommandFactory.html">CommandFactory</a></dt>
+      <dd><p>Factory Method pattern: makes the right <a class="xref" href="BOOSE.Interfaces.ICommand.html">ICommand</a> object from a command name,
+so the parser never needs to know the concrete command classes.
+New commands are added here (or in a subclass that overrides <a class="xref" href="BOOSE.BOOSEarchitecture.CommandFactory.html#BOOSE_BOOSEarchitecture_CommandFactory_MakeCommand_System_String_">MakeCommand(string)</a>).
+Variables are made by a second factory, <a class="xref" href="BOOSE.BOOSEarchitecture.VariableFactory.html">VariableFactory</a>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSE.BOOSEarchitecture.ExpressionEvaluator.html">ExpressionEvaluator</a></dt>
+      <dd><p>A small recursive-descent evaluator for BOOSE arithmetic and conditions.
+Supports numbers, variable names, + - * / %, unary minus, brackets,
+comparisons (&lt; &gt; &lt;= &gt;= = == != &lt;&gt;) and logic (&amp;&amp; ||),
+with the normal precedence. A comparison gives 1 for true and 0 for false.</p>
+<pre><code class="lang-csharp">or         := and        ('||' and)*
+and        := comparison ('&amp;&amp;' comparison)*
+comparison := expression (('&lt;=' | '&gt;=' | '==' | '!=' | '&lt;&gt;' | '&lt;' | '&gt;' | '=') expression)?
+expression := term   (('+' | '-') term)*
+term       := factor (('*' | '/' | '%') factor)*
+factor     := ('+' | '-') factor | number | name | '(' or ')'</code></pre>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSE.BOOSEarchitecture.Parser.html">Parser</a></dt>
+      <dd><p>Turns BOOSE program text into command objects in a <a class="xref" href="BOOSE.BOOSEarchitecture.StoredProgram.html">StoredProgram</a>.
+Each line is split into a command name and a parameter list; the
+<a class="xref" href="BOOSE.Interfaces.ICommandFactory.html">ICommandFactory</a> makes the command, which is then set up and compiled.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSE.BOOSEarchitecture.ProgramFile.html">ProgramFile</a></dt>
+      <dd><p>Saves and loads BOOSE program files (additional feature: the Save button).
+Kept in the library, not the window, so it can be unit tested.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSE.BOOSEarchitecture.StoredProgram.html">StoredProgram</a></dt>
+      <dd><p>Holds a compiled BOOSE program (a list of commands) and its variables, and runs it.
+The program counter <a class="xref" href="BOOSE.BOOSEarchitecture.StoredProgram.html#BOOSE_BOOSEarchitecture_StoredProgram_PC">PC</a> points at the next command to execute.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSE.BOOSEarchitecture.VariableFactory.html">VariableFactory</a></dt>
+      <dd><p>Factory pattern (a second factory, separate from <a class="xref" href="BOOSE.BOOSEarchitecture.CommandFactory.html">CommandFactory</a>): makes int and real
+variable objects from a type name. <a class="xref" href="BOOSE.BOOSEarchitecture.CommandFactory.html">CommandFactory</a> uses it for the <code>int</code> and <code>real</code>
+commands, and <a class="xref" href="BOOSE.Commands.Method.html">Method</a> uses it to create the return value and parameter variables,
+so the code that chooses the variable class is in one place.</p>
+</dd>
+    </dl>
+    <h3 id="interfaces">
+Interfaces
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSE.BOOSEarchitecture.IBlockCommand.html">IBlockCommand</a></dt>
+      <dd><p>A command that starts a block closed by an <code>end</code> line: if, while, for or method.
+My second interface of my own: <a class="xref" href="BOOSE.Commands.End.html">End</a> only knows this interface,
+so the same End command works for every kind of block.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSE.BOOSEarchitecture.IDrawingStyle.html">IDrawingStyle</a></dt>
+      <dd><p>My third interface of my own: drawing style settings that are not in the BOOSE <code>ICanvas</code>
+interface (which must not be changed). The <code>fill</code> and <code>penwidth</code> commands work with any
+canvas that implements this interface, so the BOOSE interfaces stay exactly as provided.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSE.BOOSEarchitecture.IExpressionEvaluator.html">IExpressionEvaluator</a></dt>
+      <dd><p>Evaluates arithmetic expressions such as <code>2 * pi * radius</code>.
+My own interface (not one of the BOOSE interfaces), so <a class="xref" href="BOOSE.BOOSEarchitecture.StoredProgram.html">StoredProgram</a>
+depends on an abstraction and a different evaluator could be swapped in.</p>
+</dd>
+    </dl>
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

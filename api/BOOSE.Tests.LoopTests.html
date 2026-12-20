@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class LoopTests | Assignment Documentation </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class LoopTests | Assignment Documentation ">
+      
+      <meta name="description" content="Unit tests for while and for loops.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/new/feature6-documentation/apiSpec/new?filename=BOOSE_Tests_LoopTests.md&amp;value=---%0Auid%3A%20BOOSE.Tests.LoopTests%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Binay Kumar Chand - Advanced Software Engineering Portfolio">
+            Binay Kumar Chand - Advanced Software Engineering Portfolio
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BOOSE.Tests.LoopTests">
+
+
+
+  <h1 id="BOOSE_Tests_LoopTests" data-uid="BOOSE.Tests.LoopTests" class="text-break">
+    <span dir="auto">Class LoopTests</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/LoopTests.cs/#L8"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BOOSE</span>.<a class="xref" href="BOOSE.Tests.html">Tests</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BOOSE.Tests.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Unit tests for while and for loops.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestClass]
+public class LoopTests</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">LoopTests</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BOOSE_Tests_LoopTests_Cleanup_" data-uid="BOOSE.Tests.LoopTests.Cleanup*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_LoopTests_Cleanup" data-uid="BOOSE.Tests.LoopTests.Cleanup">
+    <span dir="auto">Cleanup()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/LoopTests.cs/#L23"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestCleanup]
+public void Cleanup()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_LoopTests_EndFor_ClosingWhile_ThrowsParserException_" data-uid="BOOSE.Tests.LoopTests.EndFor_ClosingWhile_ThrowsParserException*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_LoopTests_EndFor_ClosingWhile_ThrowsParserException" data-uid="BOOSE.Tests.LoopTests.EndFor_ClosingWhile_ThrowsParserException">
+    <span dir="auto">EndFor_ClosingWhile_ThrowsParserException()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/LoopTests.cs/#L157"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\LoopTests.cs&quot;, 157)]
+public void EndFor_ClosingWhile_ThrowsParserException()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_LoopTests_For_BadSyntax_ThrowsParserException_" data-uid="BOOSE.Tests.LoopTests.For_BadSyntax_ThrowsParserException*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_LoopTests_For_BadSyntax_ThrowsParserException" data-uid="BOOSE.Tests.LoopTests.For_BadSyntax_ThrowsParserException">
+    <span dir="auto">For_BadSyntax_ThrowsParserException()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/LoopTests.cs/#L151"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\LoopTests.cs&quot;, 151)]
+public void For_BadSyntax_ThrowsParserException()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_LoopTests_For_CounterUsedInDrawing_" data-uid="BOOSE.Tests.LoopTests.For_CounterUsedInDrawing*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_LoopTests_For_CounterUsedInDrawing" data-uid="BOOSE.Tests.LoopTests.For_CounterUsedInDrawing">
+    <span dir="auto">For_CounterUsedInDrawing()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/LoopTests.cs/#L137"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\LoopTests.cs&quot;, 137)]
+public void For_CounterUsedInDrawing()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_LoopTests_For_CountsDownWithNegativeStep_" data-uid="BOOSE.Tests.LoopTests.For_CountsDownWithNegativeStep*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_LoopTests_For_CountsDownWithNegativeStep" data-uid="BOOSE.Tests.LoopTests.For_CountsDownWithNegativeStep">
+    <span dir="auto">For_CountsDownWithNegativeStep()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/LoopTests.cs/#L95"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\LoopTests.cs&quot;, 95)]
+public void For_CountsDownWithNegativeStep()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_LoopTests_For_CountsUpWithStep_" data-uid="BOOSE.Tests.LoopTests.For_CountsUpWithStep*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_LoopTests_For_CountsUpWithStep" data-uid="BOOSE.Tests.LoopTests.For_CountsUpWithStep">
+    <span dir="auto">For_CountsUpWithStep()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/LoopTests.cs/#L81"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\LoopTests.cs&quot;, 81)]
+public void For_CountsUpWithStep()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_LoopTests_For_DeclaredIntCounter_EndsOnePastLimit_" data-uid="BOOSE.Tests.LoopTests.For_DeclaredIntCounter_EndsOnePastLimit*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_LoopTests_For_DeclaredIntCounter_EndsOnePastLimit" data-uid="BOOSE.Tests.LoopTests.For_DeclaredIntCounter_EndsOnePastLimit">
+    <span dir="auto">For_DeclaredIntCounter_EndsOnePastLimit()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/LoopTests.cs/#L116"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\LoopTests.cs&quot;, 116)]
+public void For_DeclaredIntCounter_EndsOnePastLimit()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_LoopTests_For_DefaultStepIsOne_" data-uid="BOOSE.Tests.LoopTests.For_DefaultStepIsOne*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_LoopTests_For_DefaultStepIsOne" data-uid="BOOSE.Tests.LoopTests.For_DefaultStepIsOne">
+    <span dir="auto">For_DefaultStepIsOne()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/LoopTests.cs/#L88"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\LoopTests.cs&quot;, 88)]
+public void For_DefaultStepIsOne()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_LoopTests_For_LimitsCanBeExpressions_" data-uid="BOOSE.Tests.LoopTests.For_LimitsCanBeExpressions*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_LoopTests_For_LimitsCanBeExpressions" data-uid="BOOSE.Tests.LoopTests.For_LimitsCanBeExpressions">
+    <span dir="auto">For_LimitsCanBeExpressions()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/LoopTests.cs/#L123"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\LoopTests.cs&quot;, 123)]
+public void For_LimitsCanBeExpressions()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_LoopTests_For_Nested_" data-uid="BOOSE.Tests.LoopTests.For_Nested*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_LoopTests_For_Nested" data-uid="BOOSE.Tests.LoopTests.For_Nested">
+    <span dir="auto">For_Nested()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/LoopTests.cs/#L130"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\LoopTests.cs&quot;, 130)]
+public void For_Nested()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_LoopTests_For_SameCounterInTwoLoops_" data-uid="BOOSE.Tests.LoopTests.For_SameCounterInTwoLoops*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_LoopTests_For_SameCounterInTwoLoops" data-uid="BOOSE.Tests.LoopTests.For_SameCounterInTwoLoops">
+    <span dir="auto">For_SameCounterInTwoLoops()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/LoopTests.cs/#L109"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\LoopTests.cs&quot;, 109)]
+public void For_SameCounterInTwoLoops()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_LoopTests_For_StartPastEnd_SkipsBody_" data-uid="BOOSE.Tests.LoopTests.For_StartPastEnd_SkipsBody*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_LoopTests_For_StartPastEnd_SkipsBody" data-uid="BOOSE.Tests.LoopTests.For_StartPastEnd_SkipsBody">
+    <span dir="auto">For_StartPastEnd_SkipsBody()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/LoopTests.cs/#L102"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\LoopTests.cs&quot;, 102)]
+public void For_StartPastEnd_SkipsBody()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_LoopTests_For_StepZero_ThrowsStoredProgramException_" data-uid="BOOSE.Tests.LoopTests.For_StepZero_ThrowsStoredProgramException*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_LoopTests_For_StepZero_ThrowsStoredProgramException" data-uid="BOOSE.Tests.LoopTests.For_StepZero_ThrowsStoredProgramException">
+    <span dir="auto">For_StepZero_ThrowsStoredProgramException()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/LoopTests.cs/#L145"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\LoopTests.cs&quot;, 145)]
+public void For_StepZero_ThrowsStoredProgramException()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_LoopTests_Setup_" data-uid="BOOSE.Tests.LoopTests.Setup*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_LoopTests_Setup" data-uid="BOOSE.Tests.LoopTests.Setup">
+    <span dir="auto">Setup()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/LoopTests.cs/#L15"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestInitialize]
+public void Setup()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_LoopTests_While_FalseAtStart_SkipsBody_" data-uid="BOOSE.Tests.LoopTests.While_FalseAtStart_SkipsBody*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_LoopTests_While_FalseAtStart_SkipsBody" data-uid="BOOSE.Tests.LoopTests.While_FalseAtStart_SkipsBody">
+    <span dir="auto">While_FalseAtStart_SkipsBody()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/LoopTests.cs/#L44"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\LoopTests.cs&quot;, 44)]
+public void While_FalseAtStart_SkipsBody()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_LoopTests_While_MissingCondition_ThrowsParserException_" data-uid="BOOSE.Tests.LoopTests.While_MissingCondition_ThrowsParserException*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_LoopTests_While_MissingCondition_ThrowsParserException" data-uid="BOOSE.Tests.LoopTests.While_MissingCondition_ThrowsParserException">
+    <span dir="auto">While_MissingCondition_ThrowsParserException()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/LoopTests.cs/#L73"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\LoopTests.cs&quot;, 73)]
+public void While_MissingCondition_ThrowsParserException()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_LoopTests_While_MissingEnd_ThrowsParserException_" data-uid="BOOSE.Tests.LoopTests.While_MissingEnd_ThrowsParserException*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_LoopTests_While_MissingEnd_ThrowsParserException" data-uid="BOOSE.Tests.LoopTests.While_MissingEnd_ThrowsParserException">
+    <span dir="auto">While_MissingEnd_ThrowsParserException()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/LoopTests.cs/#L67"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\LoopTests.cs&quot;, 67)]
+public void While_MissingEnd_ThrowsParserException()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_LoopTests_While_NeverEnding_IsStopped_" data-uid="BOOSE.Tests.LoopTests.While_NeverEnding_IsStopped*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_LoopTests_While_NeverEnding_IsStopped" data-uid="BOOSE.Tests.LoopTests.While_NeverEnding_IsStopped">
+    <span dir="auto">While_NeverEnding_IsStopped()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/LoopTests.cs/#L58"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\LoopTests.cs&quot;, 58)]
+public void While_NeverEnding_IsStopped()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_LoopTests_While_RepeatsUntilConditionFalse_" data-uid="BOOSE.Tests.LoopTests.While_RepeatsUntilConditionFalse*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_LoopTests_While_RepeatsUntilConditionFalse" data-uid="BOOSE.Tests.LoopTests.While_RepeatsUntilConditionFalse">
+    <span dir="auto">While_RepeatsUntilConditionFalse()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/LoopTests.cs/#L36"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\LoopTests.cs&quot;, 36)]
+public void While_RepeatsUntilConditionFalse()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_LoopTests_While_WithIfInside_" data-uid="BOOSE.Tests.LoopTests.While_WithIfInside*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_LoopTests_While_WithIfInside" data-uid="BOOSE.Tests.LoopTests.While_WithIfInside">
+    <span dir="auto">While_WithIfInside()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/LoopTests.cs/#L51"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\LoopTests.cs&quot;, 51)]
+public void While_WithIfInside()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,1398 @@
+{
+  "docfx_version": "2.82.0+313077c44426d596596696a799f0d672bf347920",
+  "source_base_path": "C:/Users/Administrator/source/repos/2026aseassignment-aseportfolio-raghav7ich",
+  "xrefmap": "xrefmap.yml",
+  "files": [
+    {
+      "type": "Resource",
+      "output": {
+        "resource": {
+          "relative_path": "index.json"
+        }
+      }
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "01Assignment1_AIprogramming_3DstarChart/AI_domainExpert_log.md",
+      "output": {
+        ".html": {
+          "relative_path": "01Assignment1_AIprogramming_3DstarChart/AI_domainExpert_log.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "01Assignment1_AIprogramming_3DstarChart/AI_programming_log.md",
+      "output": {
+        ".html": {
+          "relative_path": "01Assignment1_AIprogramming_3DstarChart/AI_programming_log.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md",
+      "output": {
+        ".html": {
+          "relative_path": "02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "README.md",
+      "output": {
+        ".html": {
+          "relative_path": "README.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.BOOSEarchitecture.BooseSettings.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.BOOSEarchitecture.BooseSettings.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.BOOSEarchitecture.BooseSettings",
+      "Summary": "<p sourcefile=\"api/BOOSE.BOOSEarchitecture.BooseSettings.yml\" sourcestartlinenumber=\"1\">Singleton pattern: the one set of settings for the whole interpreter, such as the limits that stop\nendless loops. There is only ever one instance (<xref href=\"BOOSE.BOOSEarchitecture.BooseSettings.Instance\" data-throw-if-not-resolved=\"false\"></xref>); the constructor is private,\nso no other code can make a second, different set of settings. Every new <xref href=\"BOOSE.BOOSEarchitecture.StoredProgram\" data-throw-if-not-resolved=\"false\"></xref>\ntakes its limits from here, so changing a setting changes it for every program in one place.\nThe instance is created the first time it is used, and <xref href=\"System.Lazy%601\" data-throw-if-not-resolved=\"false\"></xref> makes that thread-safe.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.BOOSEarchitecture.CommandFactory.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.BOOSEarchitecture.CommandFactory.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.BOOSEarchitecture.CommandFactory",
+      "Summary": "<p sourcefile=\"api/BOOSE.BOOSEarchitecture.CommandFactory.yml\" sourcestartlinenumber=\"1\">Factory Method pattern: makes the right <xref href=\"BOOSE.Interfaces.ICommand\" data-throw-if-not-resolved=\"false\"></xref> object from a command name,\nso the parser never needs to know the concrete command classes.\nNew commands are added here (or in a subclass that overrides <xref href=\"BOOSE.BOOSEarchitecture.CommandFactory.MakeCommand(System.String)\" data-throw-if-not-resolved=\"false\"></xref>).\nVariables are made by a second factory, <xref href=\"BOOSE.BOOSEarchitecture.VariableFactory\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.BOOSEarchitecture.ExpressionEvaluator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.BOOSEarchitecture.ExpressionEvaluator.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.BOOSEarchitecture.ExpressionEvaluator",
+      "Summary": "<p sourcefile=\"api/BOOSE.BOOSEarchitecture.ExpressionEvaluator.yml\" sourcestartlinenumber=\"1\">A small recursive-descent evaluator for BOOSE arithmetic and conditions.\nSupports numbers, variable names, + - * / %, unary minus, brackets,\ncomparisons (&lt; &gt; &lt;= &gt;= = == != &lt;&gt;) and logic (&amp;&amp; ||),\nwith the normal precedence. A comparison gives 1 for true and 0 for false.</p>\n<pre><code class=\"lang-csharp\">or         := and        ('||' and)*\nand        := comparison ('&amp;&amp;' comparison)*\ncomparison := expression (('&lt;=' | '&gt;=' | '==' | '!=' | '&lt;&gt;' | '&lt;' | '&gt;' | '=') expression)?\nexpression := term   (('+' | '-') term)*\nterm       := factor (('*' | '/' | '%') factor)*\nfactor     := ('+' | '-') factor | number | name | '(' or ')'</code></pre>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.BOOSEarchitecture.IBlockCommand.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.BOOSEarchitecture.IBlockCommand.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.BOOSEarchitecture.IBlockCommand",
+      "Summary": "<p sourcefile=\"api/BOOSE.BOOSEarchitecture.IBlockCommand.yml\" sourcestartlinenumber=\"1\">A command that starts a block closed by an <code>end</code> line: if, while, for or method.\nMy second interface of my own: <xref href=\"BOOSE.Commands.End\" data-throw-if-not-resolved=\"false\"></xref> only knows this interface,\nso the same End command works for every kind of block.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.BOOSEarchitecture.IDrawingStyle.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.BOOSEarchitecture.IDrawingStyle.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.BOOSEarchitecture.IDrawingStyle",
+      "Summary": "<p sourcefile=\"api/BOOSE.BOOSEarchitecture.IDrawingStyle.yml\" sourcestartlinenumber=\"1\">My third interface of my own: drawing style settings that are not in the BOOSE <code>ICanvas</code>\ninterface (which must not be changed). The <code>fill</code> and <code>penwidth</code> commands work with any\ncanvas that implements this interface, so the BOOSE interfaces stay exactly as provided.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.BOOSEarchitecture.IExpressionEvaluator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.BOOSEarchitecture.IExpressionEvaluator.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.BOOSEarchitecture.IExpressionEvaluator",
+      "Summary": "<p sourcefile=\"api/BOOSE.BOOSEarchitecture.IExpressionEvaluator.yml\" sourcestartlinenumber=\"1\">Evaluates arithmetic expressions such as <code>2 * pi * radius</code>.\nMy own interface (not one of the BOOSE interfaces), so <xref href=\"BOOSE.BOOSEarchitecture.StoredProgram\" data-throw-if-not-resolved=\"false\"></xref>\ndepends on an abstraction and a different evaluator could be swapped in.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.BOOSEarchitecture.Parser.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.BOOSEarchitecture.Parser.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.BOOSEarchitecture.Parser",
+      "Summary": "<p sourcefile=\"api/BOOSE.BOOSEarchitecture.Parser.yml\" sourcestartlinenumber=\"1\">Turns BOOSE program text into command objects in a <xref href=\"BOOSE.BOOSEarchitecture.StoredProgram\" data-throw-if-not-resolved=\"false\"></xref>.\nEach line is split into a command name and a parameter list; the\n<xref href=\"BOOSE.Interfaces.ICommandFactory\" data-throw-if-not-resolved=\"false\"></xref> makes the command, which is then set up and compiled.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.BOOSEarchitecture.ProgramFile.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.BOOSEarchitecture.ProgramFile.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.BOOSEarchitecture.ProgramFile",
+      "Summary": "<p sourcefile=\"api/BOOSE.BOOSEarchitecture.ProgramFile.yml\" sourcestartlinenumber=\"1\">Saves and loads BOOSE program files (additional feature: the Save button).\nKept in the library, not the window, so it can be unit tested.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.BOOSEarchitecture.StoredProgram.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.BOOSEarchitecture.StoredProgram.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.BOOSEarchitecture.StoredProgram",
+      "Summary": "<p sourcefile=\"api/BOOSE.BOOSEarchitecture.StoredProgram.yml\" sourcestartlinenumber=\"1\">Holds a compiled BOOSE program (a list of commands) and its variables, and runs it.\nThe program counter <xref href=\"BOOSE.BOOSEarchitecture.StoredProgram.PC\" data-throw-if-not-resolved=\"false\"></xref> points at the next command to execute.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.BOOSEarchitecture.VariableFactory.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.BOOSEarchitecture.VariableFactory.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.BOOSEarchitecture.VariableFactory",
+      "Summary": "<p sourcefile=\"api/BOOSE.BOOSEarchitecture.VariableFactory.yml\" sourcestartlinenumber=\"1\">Factory pattern (a second factory, separate from <xref href=\"BOOSE.BOOSEarchitecture.CommandFactory\" data-throw-if-not-resolved=\"false\"></xref>): makes int and real\nvariable objects from a type name. <xref href=\"BOOSE.BOOSEarchitecture.CommandFactory\" data-throw-if-not-resolved=\"false\"></xref> uses it for the <code>int</code> and <code>real</code>\ncommands, and <xref href=\"BOOSE.Commands.Method\" data-throw-if-not-resolved=\"false\"></xref> uses it to create the return value and parameter variables,\nso the code that chooses the variable class is in one place.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.BOOSEarchitecture.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.BOOSEarchitecture.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.BOOSEarchitecture",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.ArrayCommand.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.ArrayCommand.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.ArrayCommand",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.ArrayCommand.yml\" sourcestartlinenumber=\"1\">Shared code for <xref href=\"BOOSE.Commands.Poke\" data-throw-if-not-resolved=\"false\"></xref> and <xref href=\"BOOSE.Commands.Peek\" data-throw-if-not-resolved=\"false\"></xref>: finding the array,\nsplitting &quot;name index&quot;, and working out the index.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.Assign.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.Assign.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.Assign",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.Assign.yml\" sourcestartlinenumber=\"1\">Gives an existing variable a new value. Syntax: <code>name = expression</code>, e.g. <code>width = 2*radius</code>.\nThe parser makes this command (through the factory, as &quot;assign&quot;) for any line whose text before '='\nis a single name.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.BooseArray.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.BooseArray.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.BooseArray",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.BooseArray.yml\" sourcestartlinenumber=\"1\">Declares an array of whole numbers or decimals.\nSyntax: <code>array int name size</code> or <code>array real name size</code>, e.g. <code>array int nums 10</code>.\nCells are numbered from 0 to size - 1 and start at 0. Cells are set with <code>poke</code> and read with <code>peek</code>.\n(Called BooseArray so it does not clash with .NET's System.Array.)</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.Call.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.Call.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.Call",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.Call.yml\" sourcestartlinenumber=\"1\">Runs a method. Syntax: <code>call name arguments</code>, e.g. <code>call testMethod 10 15</code>.\nArguments are separated by spaces, or by commas if the line contains a comma\n(so <code>call add n * 2, n + 1</code> can use expressions with spaces).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.CanvasCommand.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.CanvasCommand.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.CanvasCommand",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.CanvasCommand.yml\" sourcestartlinenumber=\"1\">Base class for commands that draw on an <xref href=\"BOOSE.Interfaces.ICanvas\" data-throw-if-not-resolved=\"false\"></xref>.\nThe canvas is passed in by the <xref href=\"BOOSE.BOOSEarchitecture.CommandFactory\" data-throw-if-not-resolved=\"false\"></xref> when the command is made.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.Circle.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.Circle.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.Circle",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.Circle.yml\" sourcestartlinenumber=\"1\">Draws an outline circle centred on the current pen position.\nSyntax: <code>circle radius</code></p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.Command.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.Command.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.Command",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.Command.yml\" sourcestartlinenumber=\"1\">Base class for every BOOSE command. Implements <xref href=\"BOOSE.Interfaces.ICommand\" data-throw-if-not-resolved=\"false\"></xref>: it stores the\nprogram and the raw parameter list in <xref href=\"BOOSE.Commands.Command.Set(BOOSE.BOOSEarchitecture.StoredProgram%2cSystem.String)\" data-throw-if-not-resolved=\"false\"></xref>, splits and checks the parameters\nand adds itself to the program in <xref href=\"BOOSE.Commands.Command.Compile\" data-throw-if-not-resolved=\"false\"></xref>, and leaves <xref href=\"BOOSE.Commands.Command.Execute\" data-throw-if-not-resolved=\"false\"></xref>\nto each concrete command.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.ConditionCommand.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.ConditionCommand.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.ConditionCommand",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.ConditionCommand.yml\" sourcestartlinenumber=\"1\">Base class for commands that test a condition, such as <code>if</code> and <code>else if</code>.\nA condition is an expression; any value other than 0 is true.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.DrawTo.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.DrawTo.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.DrawTo",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.DrawTo.yml\" sourcestartlinenumber=\"1\">&quot;drawto x,y&quot; - draws a line from the pen's position to (x, y), then moves the pen there.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.Else.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.Else.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.Else",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.Else.yml\" sourcestartlinenumber=\"1\">The <code>else</code> or <code>else if condition</code> part of an <xref href=\"BOOSE.Commands.If\" data-throw-if-not-resolved=\"false\"></xref>.\nThe if decides whether this part runs. If the program reaches this line from the part above,\nthat part has finished, so it jumps to <code>end if</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.End.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.End.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.End",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.End.yml\" sourcestartlinenumber=\"1\">Closes a block: <code>end if</code>, <code>end while</code>, <code>end for</code> or <code>end method</code>.\nWhile parsing, it is matched with the innermost open block, which must be the same kind.\nWhen it runs, it tells that block, e.g. a loop jumps back to its start.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.Evaluation.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.Evaluation.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.Evaluation",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.Evaluation.yml\" sourcestartlinenumber=\"1\">Base class for commands that name and hold a value, such as variable declarations\n(&quot;int total&quot;) and assignments (&quot;total = total + 1&quot;). Implements <xref href=\"BOOSE.Interfaces.IEvaluation\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.Fill.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.Fill.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.Fill",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.Fill.yml\" sourcestartlinenumber=\"1\">Additional feature: turns filled shapes on or off. Syntax: <code>fill on</code> or <code>fill off</code>.\nWhile fill is on, circle, rect and tri are drawn filled in the pen colour.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.For.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.For.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.For",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.For.yml\" sourcestartlinenumber=\"1\">Repeats a block of commands with a counter.</p>\n<pre><code class=\"lang-csharp\">for count = 1 to 10 step 2\n    ...\nend for</code></pre>\n<p sourcefile=\"api/BOOSE.Commands.For.yml\" sourcestartlinenumber=\"7\"><code>step</code> is optional (default 1) and can be negative to count down. The counter variable is\ncreated automatically if it has not been declared, and can be used inside the loop.\nThe start, end and step are worked out once, when the loop starts.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.If.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.If.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.If",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.If.yml\" sourcestartlinenumber=\"1\">Runs a block of commands only if a condition is true, with optional <code>else if</code> and <code>else</code> parts.</p>\n<pre><code class=\"lang-csharp\">if condition\n    ...\nelse if condition\n    ...\nelse\n    ...\nend if</code></pre>\n<p sourcefile=\"api/BOOSE.Commands.If.yml\" sourcestartlinenumber=\"11\">If the condition is false, the program counter jumps to the first <code>else if</code> whose condition is true,\nor to the <code>else</code>, or past <code>end if</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.Int.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.Int.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.Int",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.Int.yml\" sourcestartlinenumber=\"1\">Declares a whole-number variable. Syntax: <code>int name</code> or <code>int name = expression</code>.\nA value with a fraction is rounded to the nearest whole number.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.Method.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.Method.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.Method",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.Method.yml\" sourcestartlinenumber=\"1\">Defines a method that can be run with <xref href=\"BOOSE.Commands.Call\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n<pre><code class=\"lang-csharp\">method int testMethod int one, int two\n    testMethod = one * two\nend method</code></pre>\n<p sourcefile=\"api/BOOSE.Commands.Method.yml\" sourcestartlinenumber=\"7\">The method's name is also a variable of its return type: the body sets it, and after the call\nthe program can use it (e.g. <code>write testMethod</code>). Parameters are int or real variables that\nare set from the call's arguments. When the program reaches the definition it skips over the body;\nthe body only runs when the method is called.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.MoveTo.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.MoveTo.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.MoveTo",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.MoveTo.yml\" sourcestartlinenumber=\"1\">&quot;moveto x,y&quot; - moves the pen to (x, y) without drawing.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.Peek.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.Peek.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.Peek",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.Peek.yml\" sourcestartlinenumber=\"1\">Copies an array cell into a variable. Syntax: <code>peek variable = array index</code>, e.g. <code>peek x = nums 5</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.PenColour.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.PenColour.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.PenColour",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.PenColour.yml\" sourcestartlinenumber=\"1\">Sets the pen colour used by the drawing commands.\nSyntax: <code>pen r,g,b</code> or <code>pencolour r,g,b</code> (each value 0-255).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.PenWidth.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.PenWidth.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.PenWidth",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.PenWidth.yml\" sourcestartlinenumber=\"1\">Additional feature: sets the width of the pen. Syntax: <code>penwidth width</code>, e.g. <code>penwidth 5</code>.\nThe width can be an expression; the canvas checks it is from 1 to its maximum.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.Poke.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.Poke.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.Poke",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.Poke.yml\" sourcestartlinenumber=\"1\">Stores a value in an array cell. Syntax: <code>poke array index = value</code>, e.g. <code>poke nums 5 = 99</code>.\nThe index and the value can be expressions.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.Real.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.Real.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.Real",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.Real.yml\" sourcestartlinenumber=\"1\">Declares a decimal (floating-point) variable. Syntax: <code>real name</code> or <code>real name = expression</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.Rect.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.Rect.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.Rect",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.Rect.yml\" sourcestartlinenumber=\"1\">Draws an outline rectangle with its top-left corner at the pen position.\nSyntax: <code>rect width,height</code></p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.Tri.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.Tri.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.Tri",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.Tri.yml\" sourcestartlinenumber=\"1\">Draws a triangle of the given width and height at the pen position.\nSyntax: <code>tri width,height</code></p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.Variable.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.Variable.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.Variable",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.Variable.yml\" sourcestartlinenumber=\"1\">Base class for variable declarations: <code>int name</code>, <code>int name = expression</code>,\nand the same for <code>real</code>. Compiling registers the variable with the program, so later\nlines can use it; running works out its starting value.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.While.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.While.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.While",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.While.yml\" sourcestartlinenumber=\"1\">Repeats a block of commands while a condition is true.</p>\n<pre><code class=\"lang-csharp\">while condition\n    ...\nend while</code></pre>\n<p sourcefile=\"api/BOOSE.Commands.While.yml\" sourcestartlinenumber=\"7\">The condition is tested before each pass; if it is false the program jumps past <code>end while</code>.\n<code>end while</code> jumps back to this command so the condition is tested again.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.Write.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.Write.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.Write",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.Write.yml\" sourcestartlinenumber=\"1\">Writes text on the canvas at the pen position, in the pen colour.\nSyntax: <code>write &quot;text&quot;</code>, <code>write expression</code>, or text and values joined with +,\ne.g. <code>write &quot;£&quot;+y</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Exceptions.BOOSEException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Exceptions.BOOSEException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Exceptions.BOOSEException",
+      "Summary": "<p sourcefile=\"api/BOOSE.Exceptions.BOOSEException.yml\" sourcestartlinenumber=\"1\">Generic BOOSE Language exception\nExtends Exception</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Exceptions.BooseRunTimeException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Exceptions.BooseRunTimeException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Exceptions.BooseRunTimeException",
+      "Summary": "<p sourcefile=\"api/BOOSE.Exceptions.BooseRunTimeException.yml\" sourcestartlinenumber=\"1\">My own exception, extending the BOOSE hierarchy (<xref href=\"BOOSE.Exceptions.StoredProgramException\" data-throw-if-not-resolved=\"false\"></xref>).\n<xref href=\"BOOSE.BOOSEarchitecture.StoredProgram.Run\" data-throw-if-not-resolved=\"false\"></xref> catches each kind of BOOSE exception a command throws\nand wraps it in one of these, keeping the line number, a category such as &quot;Canvas&quot; or &quot;Variable&quot;,\nand the original exception, so the window can show exactly what went wrong and where.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Exceptions.CanvasException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Exceptions.CanvasException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Exceptions.CanvasException",
+      "Summary": "<p sourcefile=\"api/BOOSE.Exceptions.CanvasException.yml\" sourcestartlinenumber=\"1\">Exception that should be thrown by operations that fail on the Canvas.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Exceptions.CommandException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Exceptions.CommandException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Exceptions.CommandException",
+      "Summary": "<p sourcefile=\"api/BOOSE.Exceptions.CommandException.yml\" sourcestartlinenumber=\"1\">Exception genereted by the StoredProgram class when a command fails. This represents a run-time error.\nAny StoredProgram class should catch such an exception and report the problem to the user.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Exceptions.EndlessLoopException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Exceptions.EndlessLoopException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Exceptions.EndlessLoopException",
+      "Summary": "<p sourcefile=\"api/BOOSE.Exceptions.EndlessLoopException.yml\" sourcestartlinenumber=\"1\">My own exception, extending the BOOSE hierarchy (<xref href=\"BOOSE.Exceptions.StoredProgramException\" data-throw-if-not-resolved=\"false\"></xref>).\nThrown when a program is stopped because it ran too many commands (a loop that never ends)\nor had too many method calls inside each other (a method calling itself forever).\nThe window catches it separately so it can say the program was stopped, not that a line was wrong.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Exceptions.FactoryException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Exceptions.FactoryException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Exceptions.FactoryException",
+      "Summary": "<p sourcefile=\"api/BOOSE.Exceptions.FactoryException.yml\" sourcestartlinenumber=\"1\">Exception genereted by the a CommandFactory. It represents a command not being part of BOOSE.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Exceptions.ParserException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Exceptions.ParserException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Exceptions.ParserException",
+      "Summary": "<p sourcefile=\"api/BOOSE.Exceptions.ParserException.yml\" sourcestartlinenumber=\"1\">Exception genereted by the Parser class to denote syntax errors. ANy systax error should proivide information about what the error is.\nA Parser shoudl catch these exceptions, append a line number and generate a syntax error list.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Exceptions.RestrictionException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Exceptions.RestrictionException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Exceptions.RestrictionException",
+      "Summary": "<p sourcefile=\"api/BOOSE.Exceptions.RestrictionException.yml\" sourcestartlinenumber=\"1\">Exception thrown when restrictions are breached.\nIf you get this you need to write your own code for the facility.\nThis only occurs when using the library code from a DLL. If you are writing your own classes this exception is irrelevant.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Exceptions.StoredProgramException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Exceptions.StoredProgramException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Exceptions.StoredProgramException",
+      "Summary": "<p sourcefile=\"api/BOOSE.Exceptions.StoredProgramException.yml\" sourcestartlinenumber=\"1\">Exception genereted by the StoredProgram class. This excption should be thrown by a StoredProgram if an operation like returning the value of a non-existant variable or attempt to call a non-existant method happens.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Exceptions.VarException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Exceptions.VarException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Exceptions.VarException",
+      "Summary": "<p sourcefile=\"api/BOOSE.Exceptions.VarException.yml\" sourcestartlinenumber=\"1\">Exception raised by variable commands.if their expressions cannot be evaluated.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Exceptions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Exceptions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Exceptions",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Interfaces.ICanvas.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Interfaces.ICanvas.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Interfaces.ICanvas",
+      "Summary": "<p sourcefile=\"api/BOOSE.Interfaces.ICanvas.yml\" sourcestartlinenumber=\"1\">Implement ICanvas for your BOOSE renderer. It has an Xpos and Ypos of the current cursor position and a pen colour.\nYour class should implement the methods below to draw on its &quot;bitmap&quot; (i.e. it may not be a bitmap, it could draw in ASCII text for example).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Interfaces.ICommand.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Interfaces.ICommand.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Interfaces.ICommand",
+      "Summary": "<p sourcefile=\"api/BOOSE.Interfaces.ICommand.yml\" sourcestartlinenumber=\"1\">Interface for BOOSE commands. Any Command class should implement this interface and be generated by a CommandFactory that implements the ICommandFactory interface.\nContains methods to set the Command up after its creation, manage its parameters when it is compiled and execute it when it is called.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Interfaces.ICommandFactory.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Interfaces.ICommandFactory.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Interfaces.ICommandFactory",
+      "Summary": "<p sourcefile=\"api/BOOSE.Interfaces.ICommandFactory.yml\" sourcestartlinenumber=\"1\">To add commands to BOOSE you must create a CommandFactory that uses this interface.\nYou should extend the existing BOOSE:CommandFactory (which implements this interface) and then\nimplement the MakeCommand() method. It shoudld create a new command object based on the string passed.\nAny standard BOOSE commands can then be made by calling base.MakeCommand();\nIf you do not extend the existing CommandFactory you must implement this interface and create a MakeCommand() method that creates all commands, including the standard BOOSE commands.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Interfaces.IEvaluation.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Interfaces.IEvaluation.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Interfaces.IEvaluation",
+      "Summary": "<p sourcefile=\"api/BOOSE.Interfaces.IEvaluation.yml\" sourcestartlinenumber=\"1\">IEvaluation adds properties to get and set an Evaluations name, value and expression.\nAn evaluation can be a variable declaration, such as &quot;int total&quot; or &quot;real area&quot;.\nIt can be change an exprerssion to change the value of a variable, such as &quot;total = total + 1&quot;, the part after the &quot;=&quot; is an referred to as an &quot;expression&quot;.\nIn the first two cases the parser will generate an Int object and a Real Object. In the third case it will generate a &quot;Evaluation&quot; object.\nNot currently used in the standard implementation of BOOSE.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Interfaces.IParser.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Interfaces.IParser.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Interfaces.IParser",
+      "Summary": "<p sourcefile=\"api/BOOSE.Interfaces.IParser.yml\" sourcestartlinenumber=\"1\">The Parser Class takes a BOOSE program as a String with each line seperated by '\\n'\nand creates command objects for each valid command and stores them in the passed in StoredProgram.\nExceptions shoulod bee generated for any syntax errors by the comand objects themselves. The parser should catch these exceptions and add them to an error list.\nWhen each valid command is generated its Compile() method is called.\nThe valid command will have its parameters processed and any variables identified.\nIt is the role of StoredProgram to run the commands.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Interfaces.IStoredProgram.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Interfaces.IStoredProgram.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Interfaces.IStoredProgram",
+      "Summary": "<p sourcefile=\"api/BOOSE.Interfaces.IStoredProgram.yml\" sourcestartlinenumber=\"1\">Runtime interface for a StoredProgram. A StoredProgram is a collection of commands that can be executed in order. It has a program counter (PC) that keeps track of the current command being executed. It also has a collection of variables that can be used in expressions. The StoredProgram can be reset, and it can be run until there are no more commands left to execute.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Interfaces.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Interfaces.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Interfaces",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Rendering.AppCanvas.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Rendering.AppCanvas.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Rendering.AppCanvas",
+      "Summary": "<p sourcefile=\"api/BOOSE.Rendering.AppCanvas.yml\" sourcestartlinenumber=\"1\">An <xref href=\"BOOSE.Interfaces.ICanvas\" data-throw-if-not-resolved=\"false\"></xref> that draws on a <xref href=\"System.Drawing.Bitmap\" data-throw-if-not-resolved=\"false\"></xref> using GDI+.\nIt keeps the pen position (<xref href=\"BOOSE.Rendering.AppCanvas.Xpos\" data-throw-if-not-resolved=\"false\"></xref>, <xref href=\"BOOSE.Rendering.AppCanvas.Ypos\" data-throw-if-not-resolved=\"false\"></xref>) and pen colour, and implements\n<xref href=\"BOOSE.BOOSEarchitecture.IDrawingStyle\" data-throw-if-not-resolved=\"false\"></xref> for filled shapes and the pen width.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Rendering.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Rendering.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Rendering",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Tests.AdditionalFeatureTests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Tests.AdditionalFeatureTests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Tests.AdditionalFeatureTests",
+      "Summary": "<p sourcefile=\"api/BOOSE.Tests.AdditionalFeatureTests.yml\" sourcestartlinenumber=\"1\">Unit tests for the additional features: filled shapes (fill), pen width (penwidth)\nand saving / loading programs (ProgramFile, used by the Save button).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Tests.ArrayTests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Tests.ArrayTests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Tests.ArrayTests",
+      "Summary": "<p sourcefile=\"api/BOOSE.Tests.ArrayTests.yml\" sourcestartlinenumber=\"1\">Unit tests for int and real arrays, poke, peek, and joining text in write.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Tests.ComparisonTests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Tests.ComparisonTests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Tests.ComparisonTests",
+      "Summary": "<p sourcefile=\"api/BOOSE.Tests.ComparisonTests.yml\" sourcestartlinenumber=\"1\">Unit tests for comparisons and logic in <xref href=\"BOOSE.BOOSEarchitecture.ExpressionEvaluator\" data-throw-if-not-resolved=\"false\"></xref> (1 = true, 0 = false).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Tests.DesignPatternTests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Tests.DesignPatternTests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Tests.DesignPatternTests",
+      "Summary": "<p sourcefile=\"api/BOOSE.Tests.DesignPatternTests.yml\" sourcestartlinenumber=\"1\">Unit tests for the Singleton (BooseSettings) and the two factories (CommandFactory, VariableFactory).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Tests.DrawToTests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Tests.DrawToTests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Tests.DrawToTests",
+      "Summary": "<p sourcefile=\"api/BOOSE.Tests.DrawToTests.yml\" sourcestartlinenumber=\"1\">Unit tests for the <xref href=\"BOOSE.Commands.DrawTo\" data-throw-if-not-resolved=\"false\"></xref> command.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Tests.ExceptionTests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Tests.ExceptionTests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Tests.ExceptionTests",
+      "Summary": "<p sourcefile=\"api/BOOSE.Tests.ExceptionTests.yml\" sourcestartlinenumber=\"1\">Unit tests that each kind of BOOSE exception is caught and reported with the right category,\nand for my own exceptions BooseRunTimeException and EndlessLoopException.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Tests.ExpressionEvaluatorTests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Tests.ExpressionEvaluatorTests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Tests.ExpressionEvaluatorTests",
+      "Summary": "<p sourcefile=\"api/BOOSE.Tests.ExpressionEvaluatorTests.yml\" sourcestartlinenumber=\"1\">Unit tests for <xref href=\"BOOSE.BOOSEarchitecture.ExpressionEvaluator\" data-throw-if-not-resolved=\"false\"></xref> on its own, without the parser or canvas.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Tests.IfTests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Tests.IfTests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Tests.IfTests",
+      "Summary": "<p sourcefile=\"api/BOOSE.Tests.IfTests.yml\" sourcestartlinenumber=\"1\">Unit tests for if, else if, else and end if, and for comparisons in conditions.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Tests.LoopTests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Tests.LoopTests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Tests.LoopTests",
+      "Summary": "<p sourcefile=\"api/BOOSE.Tests.LoopTests.yml\" sourcestartlinenumber=\"1\">Unit tests for while and for loops.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Tests.MethodTests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Tests.MethodTests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Tests.MethodTests",
+      "Summary": "<p sourcefile=\"api/BOOSE.Tests.MethodTests.yml\" sourcestartlinenumber=\"1\">Unit tests for method definitions and call.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Tests.MoveToTests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Tests.MoveToTests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Tests.MoveToTests",
+      "Summary": "<p sourcefile=\"api/BOOSE.Tests.MoveToTests.yml\" sourcestartlinenumber=\"1\">Unit tests for the <xref href=\"BOOSE.Commands.MoveTo\" data-throw-if-not-resolved=\"false\"></xref> command.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Tests.MultilineProgramTests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Tests.MultilineProgramTests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Tests.MultilineProgramTests",
+      "Summary": "<p sourcefile=\"api/BOOSE.Tests.MultilineProgramTests.yml\" sourcestartlinenumber=\"1\">Unit tests that parse and run whole multiline BOOSE programs,\nchecking that commands work together in order.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Tests.PenAndWriteTests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Tests.PenAndWriteTests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Tests.PenAndWriteTests",
+      "Summary": "<p sourcefile=\"api/BOOSE.Tests.PenAndWriteTests.yml\" sourcestartlinenumber=\"1\">Unit tests for the pen / pencolour and write commands.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Tests.ShapeTests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Tests.ShapeTests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Tests.ShapeTests",
+      "Summary": "<p sourcefile=\"api/BOOSE.Tests.ShapeTests.yml\" sourcestartlinenumber=\"1\">Unit tests for the circle, rect and tri commands.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Tests.VariableTests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Tests.VariableTests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Tests.VariableTests",
+      "Summary": "<p sourcefile=\"api/BOOSE.Tests.VariableTests.yml\" sourcestartlinenumber=\"1\">Unit tests for int and real variables, assignment and expressions.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Tests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Tests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Tests",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEApp.Form1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSEApp.Form1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEApp.Form1",
+      "Summary": "<p sourcefile=\"api/BOOSEApp.Form1.yml\" sourcestartlinenumber=\"1\">Main window of the BOOSE interpreter: a box to type or load a BOOSE program,\nRun / Clear / Load / Save buttons, an output box for messages and errors, and the drawing area.\nThe window only handles the user interface; parsing and running are done by the Boose library.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSEApp.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSEApp.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSEApp",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/StarChart.App.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/StarChart.App.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "StarChart.App",
+      "Summary": "<p sourcefile=\"api/StarChart.App.yml\" sourcestartlinenumber=\"1\">Interaction logic for App.xaml</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/StarChart.CameraAnimator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/StarChart.CameraAnimator.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "StarChart.CameraAnimator",
+      "Summary": "<p sourcefile=\"api/StarChart.CameraAnimator.yml\" sourcestartlinenumber=\"1\">Smoothly flies a <xref href=\"System.Windows.Media.Media3D.PerspectiveCamera\" data-throw-if-not-resolved=\"false\"></xref> to a point in space over a few seconds.\nEach frame (using <xref href=\"System.Windows.Media.CompositionTarget.Rendering\" data-throw-if-not-resolved=\"false\"></xref>) the camera's position and the\npoint it looks at are moved part of the way from where they started to where they should end.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/StarChart.DustField.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/StarChart.DustField.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "StarChart.DustField",
+      "Summary": "<p sourcefile=\"api/StarChart.DustField.yml\" sourcestartlinenumber=\"1\">A cloud of small &quot;space dust&quot; particles that stays around the camera and drifts past it,\ngiving the illusion that the camera is moving slowly forward. Increase <xref href=\"StarChart.DustField.Speed\" data-throw-if-not-resolved=\"false\"></xref>\nto make it look like the camera is moving faster (e.g. during a flight).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/StarChart.FlightController.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/StarChart.FlightController.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "StarChart.FlightController",
+      "Summary": "<p sourcefile=\"api/StarChart.FlightController.yml\" sourcestartlinenumber=\"1\">Lets the player fly the <xref href=\"StarChart.Spaceship\" data-throw-if-not-resolved=\"false\"></xref> with the keyboard, with a chase camera\nbehind it. W/S change speed, the arrow keys turn (yaw and pitch) and Q/E roll.\nKeys are tracked while they are held down, and the ship is moved every frame.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/StarChart.KeyboardCameraController.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/StarChart.KeyboardCameraController.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "StarChart.KeyboardCameraController",
+      "Summary": "<p sourcefile=\"api/StarChart.KeyboardCameraController.yml\" sourcestartlinenumber=\"1\">Moves a <xref href=\"System.Windows.Media.Media3D.PerspectiveCamera\" data-throw-if-not-resolved=\"false\"></xref> with the keyboard:\narrow keys pan, +/- (or Page Up/Down) zoom, W/A/S/D orbit (&quot;scan&quot;) around\nthe point being looked at, and Home resets the view.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/StarChart.MainWindow.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/StarChart.MainWindow.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "StarChart.MainWindow",
+      "Summary": "<p sourcefile=\"api/StarChart.MainWindow.yml\" sourcestartlinenumber=\"1\">Main window of the 3D star chart.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/StarChart.Navigation.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/StarChart.Navigation.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "StarChart.Navigation",
+      "Summary": "<p sourcefile=\"api/StarChart.Navigation.yml\" sourcestartlinenumber=\"1\">Navigation calculations using the HYG X, Y, Z positions.\nHYG uses equatorial coordinates in parsecs: +X points towards right ascension 0h,\n+Y towards right ascension 6h, and +Z towards the north celestial pole.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/StarChart.NearbyStar.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/StarChart.NearbyStar.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "StarChart.NearbyStar",
+      "Summary": "<p sourcefile=\"api/StarChart.NearbyStar.yml\" sourcestartlinenumber=\"1\">One row in the &quot;Local stars&quot; list: a nearby star, and its distance, bearing and path\nfrom the star system the camera is currently at.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/StarChart.RoutePlanner.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/StarChart.RoutePlanner.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "StarChart.RoutePlanner",
+      "Summary": "<p sourcefile=\"api/StarChart.RoutePlanner.yml\" sourcestartlinenumber=\"1\">Plans a route between two stars when a ship can only jump a limited distance at a time\n(like the jump range in Elite). Uses Dijkstra's shortest-path algorithm: every star is a\nnode, and two stars are connected if they are within the jump range of each other.\nThe route found has the shortest total distance.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/StarChart.RouteRenderer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/StarChart.RouteRenderer.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "StarChart.RouteRenderer",
+      "Summary": "<p sourcefile=\"api/StarChart.RouteRenderer.yml\" sourcestartlinenumber=\"1\">Draws a planned route in the 3D view as a chain of straight lines from star to star.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/StarChart.Spaceship.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/StarChart.Spaceship.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "StarChart.Spaceship",
+      "Summary": "<p sourcefile=\"api/StarChart.Spaceship.yml\" sourcestartlinenumber=\"1\">A simple 3D spaceship built from basic shapes with Helix Toolkit's <xref href=\"HelixToolkit.Wpf.MeshBuilder\" data-throw-if-not-resolved=\"false\"></xref>.\nIn the ship's own coordinates the nose points along +X, the wings lie along Y\nand the top of the ship faces +Z. <xref href=\"StarChart.Spaceship.SetPose(System.Windows.Media.Media3D.Point3D%2cSystem.Windows.Media.Media3D.Vector3D%2cSystem.Windows.Media.Media3D.Vector3D)\" data-throw-if-not-resolved=\"false\"></xref> places and turns it in space.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/StarChart.Star.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/StarChart.Star.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "StarChart.Star",
+      "Summary": "<p sourcefile=\"api/StarChart.Star.yml\" sourcestartlinenumber=\"1\">Represents a single star read from the HYG v4.2 star catalogue.\nPositions (<xref href=\"StarChart.Star.X\" data-throw-if-not-resolved=\"false\"></xref>, <xref href=\"StarChart.Star.Y\" data-throw-if-not-resolved=\"false\"></xref>, <xref href=\"StarChart.Star.Z\" data-throw-if-not-resolved=\"false\"></xref>) are in parsecs,\nwith the Sun at the origin.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/StarChart.StarCollection.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/StarChart.StarCollection.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "StarChart.StarCollection",
+      "Summary": "<p sourcefile=\"api/StarChart.StarCollection.yml\" sourcestartlinenumber=\"1\">Loads and holds every star from a HYG-format CSV file,\nand provides helper methods for finding stars.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/StarChart.StarRenderer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/StarChart.StarRenderer.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "StarChart.StarRenderer",
+      "Summary": "<p sourcefile=\"api/StarChart.StarRenderer.yml\" sourcestartlinenumber=\"1\">Creates and manages the 3D visuals that represent stars in a <xref href=\"HelixToolkit.Wpf.HelixViewport3D\" data-throw-if-not-resolved=\"false\"></xref>.\nKeeps the drawing code out of the window class.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/StarChart.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/StarChart.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "StarChart",
+      "Summary": null
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "api/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/toc.html"
+        },
+        ".json": {
+          "relative_path": "api/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "index.md",
+      "output": {
+        ".html": {
+          "relative_path": "index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "toc.html"
+        },
+        ".json": {
+          "relative_path": "toc.json"
+        }
+      },
+      "version": ""
+    }
+  ],
+  "groups": [
+    {
+      "xrefmap": "xrefmap.yml"
+    }
+  ]
+}

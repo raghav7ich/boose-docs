@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>AI Domain Expert Log - Assignment 2: BOOSE Interpreter | Assignment Documentation </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="AI Domain Expert Log - Assignment 2: BOOSE Interpreter | Assignment Documentation ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/AI_domainExpert_log.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Binay Kumar Chand - Advanced Software Engineering Portfolio">
+            Binay Kumar Chand - Advanced Software Engineering Portfolio
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="ai-domain-expert-log---assignment-2-boose-interpreter">AI Domain Expert Log - Assignment 2: BOOSE Interpreter</h1>
+
+<p>AI used: Claude (Anthropic) via claude.ai (web, cloud LLM)</p>
+<p>This log records my prompts about the domain of this assignment - programming languages and how interpreters work (parsing, grammars, errors, control flow, methods, variables and arrays) - kept separate from the programming log, which has the code.</p>
+<p>I asked for this after the interpreter was built (20/12/2026), to understand the theory behind what my code does and to prepare for explaining it in my demo. Each topic is checked against my own BOOSE interpreter and its unit tests.</p>
+<p><strong>Note:</strong> The original brief request and follow-up are summarised retrospectively for clarity; this is not a verbatim transcript.</p>
+<hr>
+<h2 id="entry-1---20122026-1433---the-theory-behind-a-boose-interpreter">Entry 1 - 20/12/2026 14:33 - The theory behind a BOOSE interpreter</h2>
+<p><strong>Prompt summary:</strong></p>
+<p>Explain the theoretical concepts behind my completed BOOSE interpreter to help me understand the implementation and prepare for the coursework demonstration. Cover interpreters and compilers, syntax and run-time errors, grammar and recursive-descent parsing, operator precedence, control flow, methods and call stacks, variable types and scope, arrays and bounds checking, and infinite-loop prevention. Relate each concept to my existing implementation and recorded unit tests, identify limitations and provide references for further study.</p>
+<p><strong>Response:</strong></p>
+<p>The AI explained eight domain topics, each linked to where it appears in my interpreter. They are written below as separate sections.</p>
+<hr>
+<h3 id="11-compiler-or-interpreter">1.1 Compiler or interpreter?</h3>
+<p>A <strong>compiler</strong> translates the whole program into another language (usually machine code) before it runs; the output can then be run many times without the compiler. An <strong>interpreter</strong> reads the program and carries out its instructions itself. Many real languages do both: they first turn the source into an internal form (bytecode or a tree of objects), and then interpret that form.</p>
+<p>BOOSE is in the middle in the same way. The brief calls it a &quot;compiler and run-time&quot;: my <code>Parser</code> &quot;compiles&quot; each line into a command object and stores it in the <code>StoredProgram</code> (the compile stage), and <code>StoredProgram.Run</code> then executes those objects one by one (the run-time stage). Nothing is turned into machine code, so it is an interpreter of an internal representation.</p>
+<p><strong>Checked against my program:</strong> the two stages are separate - a program with any syntax error does not run at all (e.g. <code>1restrictedDrawing.boose</code> with unknown commands gave four syntax errors and drew nothing), and a run-time error stops the program part-way, after earlier lines have drawn.</p>
+<h3 id="12-syntax-errors-and-run-time-errors">1.2 Syntax errors and run-time errors</h3>
+<p>A <strong>syntax error</strong> means the text is not a valid program: an unknown command, the wrong number of parameters, a missing <code>end if</code>. It can be found by reading the program, before running it. A <strong>run-time error</strong> only happens when the program runs, because it depends on values: dividing by a variable that is 0, an array index that is out of range, moving off the canvas.</p>
+<p>Finding as many errors as possible before running is better for the user, and reporting all syntax errors at once (not just the first) saves them from fixing one line at a time.</p>
+<p><strong>Checked against my program:</strong> <code>Parser.ParseProgram</code> reports every syntax error with its line number (<code>Line 1 [Factory]: Unknown command 'jump'.</code>, <code>Line 2 [Command]: Expected 2 parameter(s)...</code>), and run-time errors are reported as <code>Run-time error on line 2 (Variable error): Index 12 is outside array 'nums'</code>. Some errors could be found earlier than mine are: <code>poke nums 12 = 5</code> uses a plain number, so it could be a syntax error, but my interpreter only finds it at run time.</p>
+<h3 id="13-grammars-and-recursive-descent-parsing">1.3 Grammars and recursive-descent parsing</h3>
+<p>A language's rules can be written as a <strong>grammar</strong>, often in BNF / EBNF notation, where each rule says what a piece of the language is made of. A <strong>recursive-descent parser</strong> has one method per rule, and the methods call each other - the structure of the code follows the grammar.</p>
+<p><strong>Operator precedence</strong> comes from how the rules are nested: the rule for <code>+</code> and <code>-</code> is made of terms, and a term is made of factors joined by <code>*</code> and <code>/</code>. Because a term is finished before the <code>+</code> is applied, multiplication happens first. Brackets work because a factor can be a whole expression in brackets, so the parser starts again from the top rule.</p>
+<p><strong>Checked against my program:</strong> my <code>ExpressionEvaluator</code> is exactly this, with a grammar in its XML comment (<code>or -&gt; and -&gt; comparison -&gt; expression -&gt; term -&gt; factor</code>, one method each). The unit tests confirm <code>2 + 3 * 4</code> gives 14, <code>(2 + 3) * 4</code> gives 20, <code>10 - 6 - 3</code> gives 1 (left to right) and <code>1 + 2 &lt; 4</code> is true (arithmetic before comparison).</p>
+<h3 id="14-the-program-counter-and-how-ifs-and-loops-work">1.4 The program counter and how ifs and loops work</h3>
+<p>A processor (or an interpreter) keeps a <strong>program counter (PC)</strong>: the position of the next instruction. Normally it moves on by one each time. <strong>Control flow</strong> (if, while, for, method calls) works by changing the PC - a <strong>jump</strong>. An if whose condition is false jumps past its block; a loop jumps back to its start; reaching the end of a loop body jumps back to the test.</p>
+<p>To jump to the matching <code>end</code>, the interpreter has to know where it is. Matching blocks uses a <strong>stack</strong>: when a block starts it is pushed, and each <code>end</code> closes the block on top. A stack is what makes nested blocks match correctly.</p>
+<p><strong>Checked against my program:</strong> <code>StoredProgram.Run</code> moves the PC on before running each command, so a command can set <code>PC</code> to jump. <code>If</code>, <code>While</code> and <code>For</code> store their own position and their <code>end</code>'s position, and the parser matches them with a stack of open blocks (<code>PushBlock</code> / <code>PopBlock</code>). Nested ifs and nested for loops pass their unit tests, and <code>end while</code> closing an <code>if</code> is a syntax error.</p>
+<h3 id="15-methods-and-the-call-stack">1.5 Methods and the call stack</h3>
+<p>When a method is called, the program must remember where to come back to. A <strong>call stack</strong> holds a <strong>return address</strong> for every call that has not finished yet. A call pushes the address of the line after it and jumps to the method; the end of the method pops the address and jumps back. Because it is a stack, a method that calls another method returns to the right place each time.</p>
+<p>In real languages each call also gets its own <strong>stack frame</strong> holding its parameters and local variables. That is what makes <strong>recursion</strong> (a method calling itself) work: each call has its own copy of the parameters. Without frames, every call shares the same variables and overwrites them.</p>
+<p><strong>Checked against my program:</strong> <code>Call</code> pushes <code>PC</code> (already pointing at the next line) and <code>Method.EndReached</code> pops it; the test where one method calls another (<code>sqPlusOne</code> calling <code>sq</code>) gives 17. My parameters are global variables, not stack frames, so recursion does not really work - a method that calls itself forever is stopped by <code>MaxCallDepth</code> (1,000) with an <code>EndlessLoopException</code>.</p>
+<h3 id="16-variables-types-and-scope">1.6 Variables, types and scope</h3>
+<p>A <strong>variable</strong> is a name for a value stored by the program. Its <strong>type</strong> (in BOOSE, <code>int</code> or <code>real</code>) decides what values it can hold - an int can only hold whole numbers, so a decimal is either refused or converted. <strong>Scope</strong> is where in a program a name can be used: a <strong>global</strong> variable can be used everywhere, a <strong>local</strong> variable only inside the block or method where it was declared. Local scope stops methods from accidentally changing each other's variables.</p>
+<p><strong>Checked against my program:</strong> <code>Int.SetValue</code> rounds (7.6 becomes 8) and <code>Real</code> keeps the decimal. All my variables are global, stored in one dictionary in <code>StoredProgram</code> (not case-sensitive), so two methods with a parameter called <code>x</code> share the same variable - this is a limitation I noted in my critiques.</p>
+<h3 id="17-arrays-0-based-indexing-and-bounds-checking">1.7 Arrays, 0-based indexing and bounds checking</h3>
+<p>An <strong>array</strong> is a fixed number of values of one type stored together and reached by an index. Most languages (C, C#, Java) number from <strong>0</strong>, because the index is how far each cell is from the start of the array. <strong>Bounds checking</strong> means checking every index is inside the array before using it; without it a program could read or overwrite memory that belongs to something else, which is a common cause of crashes and security bugs.</p>
+<p><strong>Checked against my program:</strong> <code>BooseArray</code> numbers cells 0 to size - 1, and <code>GetCell</code> / <code>SetCell</code> check every index, so <code>poke nums 12 = 5</code> on an array of 10 gives a run-time error with its line number instead of a crash. The BOOSE guide does not say whether arrays start at 0 or 1, so I chose 0 like C#.</p>
+<h3 id="18-infinite-loops-and-the-halting-problem">1.8 Infinite loops and the halting problem</h3>
+<p>There is no general way for a program to decide whether any other program will finish or loop for ever (the <strong>halting problem</strong>, proved impossible by Alan Turing). So an interpreter cannot reliably spot every endless loop in advance. Practical interpreters instead set limits - a maximum number of steps, a time limit, or a maximum call depth - and stop the program when it goes over.</p>
+<p><strong>Checked against my program:</strong> <code>StoredProgram</code> stops a run after <code>MaxSteps</code> (1,000,000) commands and throws <code>EndlessLoopException</code>; the endless <code>while x &gt; 0</code> loop was stopped after about a second. A long but correct program could also hit this limit, which is the trade-off of using a limit.</p>
+<p><strong>Sources:</strong></p>
+<ul>
+<li>Robert Nystrom, <em>Crafting Interpreters</em> (free online book on parsing, grammars, control flow and functions): <a href="https://craftinginterpreters.com/">https://craftinginterpreters.com/</a></li>
+<li>Wikipedia, &quot;Interpreter (computing)&quot;: <a href="https://en.wikipedia.org/wiki/Interpreter_(computing)">https://en.wikipedia.org/wiki/Interpreter_(computing)</a></li>
+<li>Wikipedia, &quot;Recursive descent parser&quot;: <a href="https://en.wikipedia.org/wiki/Recursive_descent_parser">https://en.wikipedia.org/wiki/Recursive_descent_parser</a></li>
+<li>Wikipedia, &quot;Backus–Naur form&quot;: <a href="https://en.wikipedia.org/wiki/Backus%E2%80%93Naur_form">https://en.wikipedia.org/wiki/Backus%E2%80%93Naur_form</a></li>
+<li>Wikipedia, &quot;Program counter&quot;: <a href="https://en.wikipedia.org/wiki/Program_counter">https://en.wikipedia.org/wiki/Program_counter</a></li>
+<li>Wikipedia, &quot;Call stack&quot;: <a href="https://en.wikipedia.org/wiki/Call_stack">https://en.wikipedia.org/wiki/Call_stack</a></li>
+<li>Wikipedia, &quot;Scope (computer science)&quot;: <a href="https://en.wikipedia.org/wiki/Scope_(computer_science)">https://en.wikipedia.org/wiki/Scope_(computer_science)</a></li>
+<li>Wikipedia, &quot;Bounds checking&quot;: <a href="https://en.wikipedia.org/wiki/Bounds_checking">https://en.wikipedia.org/wiki/Bounds_checking</a></li>
+<li>Wikipedia, &quot;Halting problem&quot;: <a href="https://en.wikipedia.org/wiki/Halting_problem">https://en.wikipedia.org/wiki/Halting_problem</a></li>
+</ul>
+<p><strong>What I learned / checked:</strong></p>
+<p>(My own notes - to be written in my own words after reading the topics above.)</p>
+<hr>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

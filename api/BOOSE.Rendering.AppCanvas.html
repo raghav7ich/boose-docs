@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class AppCanvas | Assignment Documentation ">
       
-      <meta name="description" content="An  that draws on a  using GDI+. It keeps the pen position (, ) and pen colour, and implements  for filled shapes and the pen width.">
+      <meta name="description" content="An  that draws on a  using GDI+. It keeps the pen position (, ) and pen colour, and implements  for filled shapes and the pen width,  for turtle graphics, and  for polygons, stars, ellipses and arcs.">
       <link rel="icon" href="../favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -96,7 +96,7 @@
 
   <h1 id="BOOSE_Rendering_AppCanvas" data-uid="BOOSE.Rendering.AppCanvas" class="text-break">
     <span dir="auto">Class AppCanvas</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L14"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L15"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -106,12 +106,13 @@
 
   <div class="markdown summary"><p>An <a class="xref" href="BOOSE.Interfaces.ICanvas.html">ICanvas</a> that draws on a <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.drawing.bitmap">Bitmap</a> using GDI+.
 It keeps the pen position (<a class="xref" href="BOOSE.Rendering.AppCanvas.html#BOOSE_Rendering_AppCanvas_Xpos">Xpos</a>, <a class="xref" href="BOOSE.Rendering.AppCanvas.html#BOOSE_Rendering_AppCanvas_Ypos">Ypos</a>) and pen colour, and implements
-<a class="xref" href="BOOSE.BOOSEarchitecture.IDrawingStyle.html">IDrawingStyle</a> for filled shapes and the pen width.</p>
+<a class="xref" href="BOOSE.BOOSEarchitecture.IDrawingStyle.html">IDrawingStyle</a> for filled shapes and the pen width, <a class="xref" href="BOOSE.BOOSEarchitecture.ITurtle.html">ITurtle</a> for turtle graphics,
+and <a class="xref" href="BOOSE.BOOSEarchitecture.IShapeDrawing.html">IShapeDrawing</a> for polygons, stars, ellipses and arcs.</p>
 </div>
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public class AppCanvas : ICanvas, IDrawingStyle, IDisposable</code></pre>
+    <pre><code class="lang-csharp hljs">public class AppCanvas : ICanvas, IDrawingStyle, ITurtle, IShapeDrawing, IDisposable</code></pre>
   </div>
 
 
@@ -130,6 +131,8 @@ It keeps the pen position (<a class="xref" href="BOOSE.Rendering.AppCanvas.html#
     <dd>
       <div><a class="xref" href="BOOSE.Interfaces.ICanvas.html">ICanvas</a></div>
       <div><a class="xref" href="BOOSE.BOOSEarchitecture.IDrawingStyle.html">IDrawingStyle</a></div>
+      <div><a class="xref" href="BOOSE.BOOSEarchitecture.ITurtle.html">ITurtle</a></div>
+      <div><a class="xref" href="BOOSE.BOOSEarchitecture.IShapeDrawing.html">IShapeDrawing</a></div>
       <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
     </dd>
   </dl>
@@ -174,7 +177,7 @@ It keeps the pen position (<a class="xref" href="BOOSE.Rendering.AppCanvas.html#
 
   <h3 id="BOOSE_Rendering_AppCanvas__ctor" data-uid="BOOSE.Rendering.AppCanvas.#ctor">
     <span dir="auto">AppCanvas()</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L36"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L53"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Creates a canvas of the default size.</p>
@@ -201,7 +204,7 @@ It keeps the pen position (<a class="xref" href="BOOSE.Rendering.AppCanvas.html#
 
   <h3 id="BOOSE_Rendering_AppCanvas__ctor_System_Int32_System_Int32_" data-uid="BOOSE.Rendering.AppCanvas.#ctor(System.Int32,System.Int32)">
     <span dir="auto">AppCanvas(int, int)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L43"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L60"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Creates a canvas of the given size.</p>
@@ -238,9 +241,40 @@ It keeps the pen position (<a class="xref" href="BOOSE.Rendering.AppCanvas.html#
 
 
 
+  <h3 id="BOOSE_Rendering_AppCanvas_DefaultFontSize" data-uid="BOOSE.Rendering.AppCanvas.DefaultFontSize">
+    <span dir="auto">DefaultFontSize</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L30"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Default text size for <code>write</code>, in points.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const int DefaultFontSize = 12</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
   <h3 id="BOOSE_Rendering_AppCanvas_DefaultHeight" data-uid="BOOSE.Rendering.AppCanvas.DefaultHeight">
     <span dir="auto">DefaultHeight</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L20"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L21"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Default canvas height in pixels.</p>
@@ -271,7 +305,7 @@ It keeps the pen position (<a class="xref" href="BOOSE.Rendering.AppCanvas.html#
 
   <h3 id="BOOSE_Rendering_AppCanvas_DefaultPenWidth" data-uid="BOOSE.Rendering.AppCanvas.DefaultPenWidth">
     <span dir="auto">DefaultPenWidth</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L23"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L24"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Default pen width in pixels.</p>
@@ -302,7 +336,7 @@ It keeps the pen position (<a class="xref" href="BOOSE.Rendering.AppCanvas.html#
 
   <h3 id="BOOSE_Rendering_AppCanvas_DefaultWidth" data-uid="BOOSE.Rendering.AppCanvas.DefaultWidth">
     <span dir="auto">DefaultWidth</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L17"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L18"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Default canvas width in pixels.</p>
@@ -331,9 +365,40 @@ It keeps the pen position (<a class="xref" href="BOOSE.Rendering.AppCanvas.html#
 
 
 
+  <h3 id="BOOSE_Rendering_AppCanvas_MaxFontSize" data-uid="BOOSE.Rendering.AppCanvas.MaxFontSize">
+    <span dir="auto">MaxFontSize</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L36"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Largest text size allowed.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const int MaxFontSize = 72</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
   <h3 id="BOOSE_Rendering_AppCanvas_MaxPenWidth" data-uid="BOOSE.Rendering.AppCanvas.MaxPenWidth">
     <span dir="auto">MaxPenWidth</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L26"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L27"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>The widest pen allowed, in pixels.</p>
@@ -361,15 +426,78 @@ It keeps the pen position (<a class="xref" href="BOOSE.Rendering.AppCanvas.html#
 
 
 
+
+  <h3 id="BOOSE_Rendering_AppCanvas_MinFontSize" data-uid="BOOSE.Rendering.AppCanvas.MinFontSize">
+    <span dir="auto">MinFontSize</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L33"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Smallest text size allowed.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const int MinFontSize = 6</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
   <h2 class="section" id="properties">Properties
 </h2>
+
+
+  <a id="BOOSE_Rendering_AppCanvas_BackgroundColour_" data-uid="BOOSE.Rendering.AppCanvas.BackgroundColour*" data-overload></a>
+
+  <h3 id="BOOSE_Rendering_AppCanvas_BackgroundColour" data-uid="BOOSE.Rendering.AppCanvas.BackgroundColour">
+    <span dir="auto">BackgroundColour</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L99"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The current background colour (set by the <code>background</code> command).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Color BackgroundColour { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.drawing.color">Color</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
 
 
   <a id="BOOSE_Rendering_AppCanvas_Fill_" data-uid="BOOSE.Rendering.AppCanvas.Fill*" data-overload></a>
 
   <h3 id="BOOSE_Rendering_AppCanvas_Fill" data-uid="BOOSE.Rendering.AppCanvas.Fill">
     <span dir="auto">Fill</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L64"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L81"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>True if circle, rect and tri are drawn filled (set by the <code>fill</code> command).</p>
@@ -397,11 +525,82 @@ It keeps the pen position (<a class="xref" href="BOOSE.Rendering.AppCanvas.html#
 
 
 
+  <a id="BOOSE_Rendering_AppCanvas_FontSize_" data-uid="BOOSE.Rendering.AppCanvas.FontSize*" data-overload></a>
+
+  <h3 id="BOOSE_Rendering_AppCanvas_FontSize" data-uid="BOOSE.Rendering.AppCanvas.FontSize">
+    <span dir="auto">FontSize</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L105"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The size of <code>write</code> text in points (set by the <code>fontsize</code> command).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int FontSize { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BOOSE.Exceptions.CanvasException.html">CanvasException</a></dt>
+    <dd><p>Thrown if set to less than <a class="xref" href="BOOSE.Rendering.AppCanvas.html#BOOSE_Rendering_AppCanvas_MinFontSize">MinFontSize</a> or more than <a class="xref" href="BOOSE.Rendering.AppCanvas.html#BOOSE_Rendering_AppCanvas_MaxFontSize">MaxFontSize</a>.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="BOOSE_Rendering_AppCanvas_Heading_" data-uid="BOOSE.Rendering.AppCanvas.Heading*" data-overload></a>
+
+  <h3 id="BOOSE_Rendering_AppCanvas_Heading" data-uid="BOOSE.Rendering.AppCanvas.Heading">
+    <span dir="auto">Heading</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L127"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The direction the pen faces, in degrees from 0 up to (not including) 360:
+0 is to the right, 90 is down the screen, 180 is to the left and 270 is up.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public double Heading { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
   <a id="BOOSE_Rendering_AppCanvas_Height_" data-uid="BOOSE.Rendering.AppCanvas.Height*" data-overload></a>
 
   <h3 id="BOOSE_Rendering_AppCanvas_Height" data-uid="BOOSE.Rendering.AppCanvas.Height">
     <span dir="auto">Height</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L52"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L69"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Canvas height in pixels.</p>
@@ -433,7 +632,7 @@ It keeps the pen position (<a class="xref" href="BOOSE.Rendering.AppCanvas.html#
 
   <h3 id="BOOSE_Rendering_AppCanvas_PenColour" data-uid="BOOSE.Rendering.AppCanvas.PenColour">
     <span dir="auto">PenColour</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L61"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L78"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>The current pen colour.</p>
@@ -461,11 +660,43 @@ It keeps the pen position (<a class="xref" href="BOOSE.Rendering.AppCanvas.html#
 
 
 
+  <a id="BOOSE_Rendering_AppCanvas_PenIsDown_" data-uid="BOOSE.Rendering.AppCanvas.PenIsDown*" data-overload></a>
+
+  <h3 id="BOOSE_Rendering_AppCanvas_PenIsDown" data-uid="BOOSE.Rendering.AppCanvas.PenIsDown">
+    <span dir="auto">PenIsDown</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L134"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>True if moving forward draws a line; false if it only moves the pen.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool PenIsDown { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
   <a id="BOOSE_Rendering_AppCanvas_PenWidth_" data-uid="BOOSE.Rendering.AppCanvas.PenWidth*" data-overload></a>
 
   <h3 id="BOOSE_Rendering_AppCanvas_PenWidth" data-uid="BOOSE.Rendering.AppCanvas.PenWidth">
     <span dir="auto">PenWidth</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L70"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L87"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>The pen width in pixels (set by the <code>penwidth</code> command).</p>
@@ -503,7 +734,7 @@ It keeps the pen position (<a class="xref" href="BOOSE.Rendering.AppCanvas.html#
 
   <h3 id="BOOSE_Rendering_AppCanvas_Width" data-uid="BOOSE.Rendering.AppCanvas.Width">
     <span dir="auto">Width</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L49"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L66"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Canvas width in pixels.</p>
@@ -535,7 +766,7 @@ It keeps the pen position (<a class="xref" href="BOOSE.Rendering.AppCanvas.html#
 
   <h3 id="BOOSE_Rendering_AppCanvas_Xpos" data-uid="BOOSE.Rendering.AppCanvas.Xpos">
     <span dir="auto">Xpos</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L55"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L72"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>X position of the pen.</p>
@@ -567,7 +798,7 @@ It keeps the pen position (<a class="xref" href="BOOSE.Rendering.AppCanvas.html#
 
   <h3 id="BOOSE_Rendering_AppCanvas_Ypos" data-uid="BOOSE.Rendering.AppCanvas.Ypos">
     <span dir="auto">Ypos</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L58"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L75"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Y position of the pen.</p>
@@ -599,11 +830,56 @@ It keeps the pen position (<a class="xref" href="BOOSE.Rendering.AppCanvas.html#
 </h2>
 
 
+  <a id="BOOSE_Rendering_AppCanvas_Arc_" data-uid="BOOSE.Rendering.AppCanvas.Arc*" data-overload></a>
+
+  <h3 id="BOOSE_Rendering_AppCanvas_Arc_System_Int32_System_Double_System_Double_" data-uid="BOOSE.Rendering.AppCanvas.Arc(System.Int32,System.Double,System.Double)">
+    <span dir="auto">Arc(int, double, double)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L371"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws part of a circle centred on the pen.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Arc(int radius, double startAngle, double sweepAngle)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>radius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Radius in pixels.</p>
+</dd>
+    <dt><code>startAngle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+    <dd><p>Where the arc starts, in degrees clockwise from the right.</p>
+</dd>
+    <dt><code>sweepAngle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+    <dd><p>How far the arc goes, in degrees (negative goes anticlockwise).</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BOOSE.Exceptions.CanvasException.html">CanvasException</a></dt>
+    <dd><p>Thrown if the radius is not positive or the sweep is 0 or more than 360.</p>
+</dd>
+  </dl>
+
+
+
   <a id="BOOSE_Rendering_AppCanvas_Circle_" data-uid="BOOSE.Rendering.AppCanvas.Circle*" data-overload></a>
 
   <h3 id="BOOSE_Rendering_AppCanvas_Circle_System_Int32_System_Boolean_" data-uid="BOOSE.Rendering.AppCanvas.Circle(System.Int32,System.Boolean)">
     <span dir="auto">Circle(int, bool)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L165"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L264"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Draws a circle centred on the pen position.</p>
@@ -645,10 +921,10 @@ It keeps the pen position (<a class="xref" href="BOOSE.Rendering.AppCanvas.html#
 
   <h3 id="BOOSE_Rendering_AppCanvas_Clear" data-uid="BOOSE.Rendering.AppCanvas.Clear">
     <span dir="auto">Clear()</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L147"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L235"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>Fills the canvas with the background colour.</p>
+  <div class="markdown level1 summary"><p>Fills the canvas with the background colour (white unless changed by <code>background</code>).</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -672,7 +948,7 @@ It keeps the pen position (<a class="xref" href="BOOSE.Rendering.AppCanvas.html#
 
   <h3 id="BOOSE_Rendering_AppCanvas_Dispose" data-uid="BOOSE.Rendering.AppCanvas.Dispose">
     <span dir="auto">Dispose()</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L252"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L398"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Releases the bitmap, graphics and pen.</p>
@@ -699,7 +975,7 @@ It keeps the pen position (<a class="xref" href="BOOSE.Rendering.AppCanvas.html#
 
   <h3 id="BOOSE_Rendering_AppCanvas_DrawTo_System_Int32_System_Int32_" data-uid="BOOSE.Rendering.AppCanvas.DrawTo(System.Int32,System.Int32)">
     <span dir="auto">DrawTo(int, int)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L138"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L195"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Draws a line from the pen position to (x, y) and moves the pen there.</p>
@@ -737,11 +1013,92 @@ It keeps the pen position (<a class="xref" href="BOOSE.Rendering.AppCanvas.html#
 
 
 
+  <a id="BOOSE_Rendering_AppCanvas_Ellipse_" data-uid="BOOSE.Rendering.AppCanvas.Ellipse*" data-overload></a>
+
+  <h3 id="BOOSE_Rendering_AppCanvas_Ellipse_System_Int32_System_Int32_" data-uid="BOOSE.Rendering.AppCanvas.Ellipse(System.Int32,System.Int32)">
+    <span dir="auto">Ellipse(int, int)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L353"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws (or fills) an ellipse centred on the pen.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Ellipse(int width, int height)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>width</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Width in pixels.</p>
+</dd>
+    <dt><code>height</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Height in pixels.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BOOSE.Exceptions.CanvasException.html">CanvasException</a></dt>
+    <dd><p>Thrown if the width or height is not positive.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="BOOSE_Rendering_AppCanvas_Forward_" data-uid="BOOSE.Rendering.AppCanvas.Forward*" data-overload></a>
+
+  <h3 id="BOOSE_Rendering_AppCanvas_Forward_System_Double_" data-uid="BOOSE.Rendering.AppCanvas.Forward(System.Double)">
+    <span dir="auto">Forward(double)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L206"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Moves the pen the given distance in the direction of <a class="xref" href="BOOSE.BOOSEarchitecture.ITurtle.html#BOOSE_BOOSEarchitecture_ITurtle_Heading">Heading</a>, drawing if the pen is down.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Forward(double distance)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>distance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+    <dd><p>How far to move in pixels; a negative distance moves backwards.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BOOSE.Exceptions.CanvasException.html">CanvasException</a></dt>
+    <dd><p>Thrown if the pen would go off the canvas.</p>
+</dd>
+  </dl>
+
+
+
   <a id="BOOSE_Rendering_AppCanvas_getBitmap_" data-uid="BOOSE.Rendering.AppCanvas.getBitmap*" data-overload></a>
 
   <h3 id="BOOSE_Rendering_AppCanvas_getBitmap" data-uid="BOOSE.Rendering.AppCanvas.getBitmap">
     <span dir="auto">getBitmap()</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L249"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L395"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Gets the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.drawing.bitmap">Bitmap</a> being drawn on, so it can be shown on screen.</p>
@@ -774,7 +1131,7 @@ It keeps the pen position (<a class="xref" href="BOOSE.Rendering.AppCanvas.html#
 
   <h3 id="BOOSE_Rendering_AppCanvas_MoveTo_System_Int32_System_Int32_" data-uid="BOOSE.Rendering.AppCanvas.MoveTo(System.Int32,System.Int32)">
     <span dir="auto">MoveTo(int, int)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L125"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L180"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Moves the pen without drawing.</p>
@@ -812,11 +1169,50 @@ It keeps the pen position (<a class="xref" href="BOOSE.Rendering.AppCanvas.html#
 
 
 
+  <a id="BOOSE_Rendering_AppCanvas_Polygon_" data-uid="BOOSE.Rendering.AppCanvas.Polygon*" data-overload></a>
+
+  <h3 id="BOOSE_Rendering_AppCanvas_Polygon_System_Drawing_PointF___" data-uid="BOOSE.Rendering.AppCanvas.Polygon(System.Drawing.PointF[])">
+    <span dir="auto">Polygon(PointF[])</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L336"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws (or fills) a closed shape through the given corner points.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Polygon(PointF[] points)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>points</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.drawing.pointf">PointF</a>[]</dt>
+    <dd><p>The corners, in order; at least 3.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BOOSE.Exceptions.CanvasException.html">CanvasException</a></dt>
+    <dd><p>Thrown if there are fewer than 3 points.</p>
+</dd>
+  </dl>
+
+
+
   <a id="BOOSE_Rendering_AppCanvas_Rect_" data-uid="BOOSE.Rendering.AppCanvas.Rect*" data-overload></a>
 
   <h3 id="BOOSE_Rendering_AppCanvas_Rect_System_Int32_System_Int32_System_Boolean_" data-uid="BOOSE.Rendering.AppCanvas.Rect(System.Int32,System.Int32,System.Boolean)">
     <span dir="auto">Rect(int, int, bool)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L189"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L288"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Draws a rectangle with its top-left corner at the pen position.</p>
@@ -861,10 +1257,12 @@ It keeps the pen position (<a class="xref" href="BOOSE.Rendering.AppCanvas.html#
 
   <h3 id="BOOSE_Rendering_AppCanvas_Reset" data-uid="BOOSE.Rendering.AppCanvas.Reset">
     <span dir="auto">Reset()</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L150"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L242"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>Moves the pen to (0, 0) and sets it back to the default colour and width, with fill off.</p>
+  <div class="markdown level1 summary"><p>Moves the pen to (0, 0) and sets it back to the default colour and width, with fill off,
+the pen down and facing right (heading 0), the default font size, and a white background
+(the canvas is cleared, so a coloured background from the last run does not stay).</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -888,7 +1286,7 @@ It keeps the pen position (<a class="xref" href="BOOSE.Rendering.AppCanvas.html#
 
   <h3 id="BOOSE_Rendering_AppCanvas_Set_System_Int32_System_Int32_" data-uid="BOOSE.Rendering.AppCanvas.Set(System.Int32,System.Int32)">
     <span dir="auto">Set(int, int)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L87"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L142"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Creates a new blank bitmap of the given size.</p>
@@ -926,11 +1324,56 @@ It keeps the pen position (<a class="xref" href="BOOSE.Rendering.AppCanvas.html#
 
 
 
+  <a id="BOOSE_Rendering_AppCanvas_SetBackground_" data-uid="BOOSE.Rendering.AppCanvas.SetBackground*" data-overload></a>
+
+  <h3 id="BOOSE_Rendering_AppCanvas_SetBackground_System_Int32_System_Int32_System_Int32_" data-uid="BOOSE.Rendering.AppCanvas.SetBackground(System.Int32,System.Int32,System.Int32)">
+    <span dir="auto">SetBackground(int, int, int)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L117"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Changes the background colour and fills the whole canvas with it (anything drawn is wiped).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetBackground(int red, int green, int blue)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>red</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Red, 0 to 255.</p>
+</dd>
+    <dt><code>green</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Green, 0 to 255.</p>
+</dd>
+    <dt><code>blue</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Blue, 0 to 255.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BOOSE.Exceptions.CanvasException.html">CanvasException</a></dt>
+    <dd><p>Thrown if a value is outside 0 to 255.</p>
+</dd>
+  </dl>
+
+
+
   <a id="BOOSE_Rendering_AppCanvas_SetColour_" data-uid="BOOSE.Rendering.AppCanvas.SetColour*" data-overload></a>
 
   <h3 id="BOOSE_Rendering_AppCanvas_SetColour_System_Int32_System_Int32_System_Int32_" data-uid="BOOSE.Rendering.AppCanvas.SetColour(System.Int32,System.Int32,System.Int32)">
     <span dir="auto">SetColour(int, int, int)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L111"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L166"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Sets the pen colour.</p>
@@ -975,7 +1418,7 @@ It keeps the pen position (<a class="xref" href="BOOSE.Rendering.AppCanvas.html#
 
   <h3 id="BOOSE_Rendering_AppCanvas_Tri_System_Int32_System_Int32_" data-uid="BOOSE.Rendering.AppCanvas.Tri(System.Int32,System.Int32)">
     <span dir="auto">Tri(int, int)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L214"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L313"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Draws a triangle inside a bounding rectangle whose top-left corner is the pen position:
@@ -1015,14 +1458,47 @@ It is filled when <a class="xref" href="BOOSE.Rendering.AppCanvas.html#BOOSE_Ren
 
 
 
+  <a id="BOOSE_Rendering_AppCanvas_Turn_" data-uid="BOOSE.Rendering.AppCanvas.Turn*" data-overload></a>
+
+  <h3 id="BOOSE_Rendering_AppCanvas_Turn_System_Double_" data-uid="BOOSE.Rendering.AppCanvas.Turn(System.Double)">
+    <span dir="auto">Turn(double)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L232"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Turns the pen clockwise on the screen by the given number of degrees (negative turns anticlockwise).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Turn(double degrees)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>degrees</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+    <dd><p>How far to turn.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
   <a id="BOOSE_Rendering_AppCanvas_WriteText_" data-uid="BOOSE.Rendering.AppCanvas.WriteText*" data-overload></a>
 
   <h3 id="BOOSE_Rendering_AppCanvas_WriteText_System_String_" data-uid="BOOSE.Rendering.AppCanvas.WriteText(System.String)">
     <span dir="auto">WriteText(string)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L240"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/Rendering/AppCanvas.cs/#L386"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>Writes text with its top-left corner at the pen position, in the pen colour.</p>
+  <div class="markdown level1 summary"><p>Writes text with its top-left corner at the pen position, in the pen colour and <a class="xref" href="BOOSE.Rendering.AppCanvas.html#BOOSE_Rendering_AppCanvas_FontSize">FontSize</a>.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 

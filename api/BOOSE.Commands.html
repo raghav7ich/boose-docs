@@ -101,6 +101,12 @@
 Classes
 </h3>
     <dl class="jumplist">
+      <dt><a class="xref" href="BOOSE.Commands.Arc.html">Arc</a></dt>
+      <dd><p>Draws part of a circle centred on the pen. Syntax: <code>arc radius,start,sweep</code>, with the angles in degrees
+measured clockwise from the right, e.g. <code>arc 50,0,180</code> draws the bottom half of a circle.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BOOSE.Commands.ArrayCommand.html">ArrayCommand</a></dt>
       <dd><p>Shared code for <a class="xref" href="BOOSE.Commands.Poke.html">Poke</a> and <a class="xref" href="BOOSE.Commands.Peek.html">Peek</a>: finding the array,
 splitting &quot;name index&quot;, and working out the index.</p>
@@ -111,6 +117,17 @@ splitting &quot;name index&quot;, and working out the index.</p>
       <dd><p>Gives an existing variable a new value. Syntax: <code>name = expression</code>, e.g. <code>width = 2*radius</code>.
 The parser makes this command (through the factory, as &quot;assign&quot;) for any line whose text before '='
 is a single name.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSE.Commands.Back.html">Back</a></dt>
+      <dd><p>Moves the pen backwards (opposite to the way it faces). Syntax: <code>back distance</code>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSE.Commands.Background.html">Background</a></dt>
+      <dd><p>Additional feature: changes the background colour and fills the canvas with it.
+Syntax: <code>background r,g,b</code>. Use it at the start of a program, because it wipes anything already drawn.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -141,6 +158,12 @@ Syntax: <code>circle radius</code></p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BOOSE.Commands.ClearCanvas.html">ClearCanvas</a></dt>
+      <dd><p>Additional feature: wipes the drawing from inside a program, leaving the background colour.
+The pen keeps its position, colour and settings. Syntax: <code>clear</code>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BOOSE.Commands.Command.html">Command</a></dt>
       <dd><p>Base class for every BOOSE command. Implements <a class="xref" href="BOOSE.Interfaces.ICommand.html">ICommand</a>: it stores the
 program and the raw parameter list in <a class="xref" href="BOOSE.Commands.Command.html#BOOSE_Commands_Command_Set_BOOSE_BOOSEarchitecture_StoredProgram_System_String_">Set(StoredProgram, string)</a>, splits and checks the parameters
@@ -157,6 +180,11 @@ A condition is an expression; any value other than 0 is true.</p>
     <dl class="jumplist">
       <dt><a class="xref" href="BOOSE.Commands.DrawTo.html">DrawTo</a></dt>
       <dd><p>&quot;drawto x,y&quot; - draws a line from the pen's position to (x, y), then moves the pen there.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSE.Commands.Ellipse.html">Ellipse</a></dt>
+      <dd><p>Draws an ellipse centred on the pen. Syntax: <code>ellipse width,height</code>.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -180,9 +208,21 @@ When it runs, it tells that block, e.g. a loop jumps back to its start.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BOOSE.Commands.ExtraShapeCommand.html">ExtraShapeCommand</a></dt>
+      <dd><p>Base class for the extra shape commands (additional feature): polygon, star, ellipse and arc.
+They work with any canvas that implements <a class="xref" href="BOOSE.BOOSEarchitecture.IShapeDrawing.html">IShapeDrawing</a>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BOOSE.Commands.Fill.html">Fill</a></dt>
       <dd><p>Additional feature: turns filled shapes on or off. Syntax: <code>fill on</code> or <code>fill off</code>.
 While fill is on, circle, rect and tri are drawn filled in the pen colour.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSE.Commands.FontSize.html">FontSize</a></dt>
+      <dd><p>Additional feature: sets the size of the text drawn by <code>write</code>. Syntax: <code>fontsize size</code>
+(6 to 72; it goes back to 12 at the start of every run).</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -194,6 +234,11 @@ end for</code></pre>
 <p><code>step</code> is optional (default 1) and can be negative to count down. The counter variable is
 created automatically if it has not been declared, and can be used inside the loop.
 The start, end and step are worked out once, when the loop starts.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSE.Commands.Forward.html">Forward</a></dt>
+      <dd><p>Moves the pen forward in the direction it faces, drawing if the pen is down. Syntax: <code>forward distance</code>.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -245,6 +290,16 @@ Syntax: <code>pen r,g,b</code> or <code>pencolour r,g,b</code> (each value 0-255
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BOOSE.Commands.PenDown.html">PenDown</a></dt>
+      <dd><p>Puts the pen down, so forward and back draw again. Syntax: <code>pendown</code>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSE.Commands.PenUp.html">PenUp</a></dt>
+      <dd><p>Lifts the pen, so forward and back move without drawing. Syntax: <code>penup</code>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BOOSE.Commands.PenWidth.html">PenWidth</a></dt>
       <dd><p>Additional feature: sets the width of the pen. Syntax: <code>penwidth width</code>, e.g. <code>penwidth 5</code>.
 The width can be an expression; the canvas checks it is from 1 to its maximum.</p>
@@ -254,6 +309,12 @@ The width can be an expression; the canvas checks it is from 1 to its maximum.</
       <dt><a class="xref" href="BOOSE.Commands.Poke.html">Poke</a></dt>
       <dd><p>Stores a value in an array cell. Syntax: <code>poke array index = value</code>, e.g. <code>poke nums 5 = 99</code>.
 The index and the value can be expressions.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSE.Commands.Polygon.html">Polygon</a></dt>
+      <dd><p>Draws a regular polygon centred on the pen, with a corner at the top. Syntax: <code>polygon sides,radius</code>,
+e.g. <code>polygon 6,50</code> for a hexagon. Sides must be 3 to 100.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -268,9 +329,31 @@ Syntax: <code>rect width,height</code></p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="BOOSE.Commands.SetHeading.html">SetHeading</a></dt>
+      <dd><p>Sets the direction the pen faces: 0 right, 90 down, 180 left, 270 up. Syntax: <code>heading degrees</code>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSE.Commands.Star.html">Star</a></dt>
+      <dd><p>Draws a star centred on the pen, with a point at the top. Syntax: <code>star points,radius</code>,
+e.g. <code>star 5,60</code>. The inner corners are 40% of the radius. Points must be 3 to 50.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="BOOSE.Commands.Tri.html">Tri</a></dt>
       <dd><p>Draws a triangle of the given width and height at the pen position.
 Syntax: <code>tri width,height</code></p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSE.Commands.Turn.html">Turn</a></dt>
+      <dd><p>Turns the pen clockwise on the screen (a negative angle turns anticlockwise). Syntax: <code>turn degrees</code>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSE.Commands.TurtleCommand.html">TurtleCommand</a></dt>
+      <dd><p>Base class for the turtle graphics commands (additional feature): forward, back, turn, heading,
+penup and pendown. They work with any canvas that implements <a class="xref" href="BOOSE.BOOSEarchitecture.ITurtle.html">ITurtle</a>.</p>
 </dd>
     </dl>
     <dl class="jumplist">

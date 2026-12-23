@@ -33,6 +33,16 @@
     },
     {
       "type": "Conceptual",
+      "source_relative_path": "02Assignment2_BOOSE_ProgrammingLanguage/AI_domainExpert_log.md",
+      "output": {
+        ".html": {
+          "relative_path": "02Assignment2_BOOSE_ProgrammingLanguage/AI_domainExpert_log.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
       "source_relative_path": "02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md",
       "output": {
         ".html": {
@@ -67,6 +77,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.BOOSEarchitecture.CheckResult.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.BOOSEarchitecture.CheckResult.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.BOOSEarchitecture.CheckResult",
+      "Summary": "<p sourcefile=\"api/BOOSE.BOOSEarchitecture.CheckResult.yml\" sourcestartlinenumber=\"1\">The result of checking a program with <xref href=\"BOOSE.BOOSEarchitecture.SyntaxChecker\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/BOOSE.BOOSEarchitecture.CommandFactory.yml",
       "output": {
         ".html": {
@@ -91,7 +115,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BOOSE.BOOSEarchitecture.ExpressionEvaluator",
-      "Summary": "<p sourcefile=\"api/BOOSE.BOOSEarchitecture.ExpressionEvaluator.yml\" sourcestartlinenumber=\"1\">A small recursive-descent evaluator for BOOSE arithmetic and conditions.\nSupports numbers, variable names, + - * / %, unary minus, brackets,\ncomparisons (&lt; &gt; &lt;= &gt;= = == != &lt;&gt;) and logic (&amp;&amp; ||),\nwith the normal precedence. A comparison gives 1 for true and 0 for false.</p>\n<pre><code class=\"lang-csharp\">or         := and        ('||' and)*\nand        := comparison ('&amp;&amp;' comparison)*\ncomparison := expression (('&lt;=' | '&gt;=' | '==' | '!=' | '&lt;&gt;' | '&lt;' | '&gt;' | '=') expression)?\nexpression := term   (('+' | '-') term)*\nterm       := factor (('*' | '/' | '%') factor)*\nfactor     := ('+' | '-') factor | number | name | '(' or ')'</code></pre>\n"
+      "Summary": "<p sourcefile=\"api/BOOSE.BOOSEarchitecture.ExpressionEvaluator.yml\" sourcestartlinenumber=\"1\">A small recursive-descent evaluator for BOOSE arithmetic and conditions.\nSupports numbers, variable names, + - * / %, unary minus, brackets,\ncomparisons (&lt; &gt; &lt;= &gt;= = == != &lt;&gt;) and logic (&amp;&amp; ||),\nwith the normal precedence. A comparison gives 1 for true and 0 for false.\nIt also has maths functions (additional feature): sqrt, abs, sin, cos, tan (in degrees),\nround, floor, min, max, pow and random(low, high).</p>\n<pre><code class=\"lang-csharp\">or         := and        ('||' and)*\nand        := comparison ('&amp;&amp;' comparison)*\ncomparison := expression (('&lt;=' | '&gt;=' | '==' | '!=' | '&lt;&gt;' | '&lt;' | '&gt;' | '=') expression)?\nexpression := term   (('+' | '-') term)*\nterm       := factor (('*' | '/' | '%') factor)*\nfactor     := ('+' | '-') factor | number | name | name '(' [or (',' or)*] ')' | '(' or ')'</code></pre>\n"
     },
     {
       "type": "ManagedReference",
@@ -119,7 +143,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BOOSE.BOOSEarchitecture.IDrawingStyle",
-      "Summary": "<p sourcefile=\"api/BOOSE.BOOSEarchitecture.IDrawingStyle.yml\" sourcestartlinenumber=\"1\">My third interface of my own: drawing style settings that are not in the BOOSE <code>ICanvas</code>\ninterface (which must not be changed). The <code>fill</code> and <code>penwidth</code> commands work with any\ncanvas that implements this interface, so the BOOSE interfaces stay exactly as provided.</p>\n"
+      "Summary": "<p sourcefile=\"api/BOOSE.BOOSEarchitecture.IDrawingStyle.yml\" sourcestartlinenumber=\"1\">My third interface of my own: drawing style settings that are not in the BOOSE <code>ICanvas</code>\ninterface (which must not be changed). The <code>fill</code>, <code>penwidth</code>, <code>background</code> and\n<code>fontsize</code> commands work with any canvas that implements this interface, so the BOOSE\ninterfaces stay exactly as provided.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -134,6 +158,34 @@
       "IsMRef": true,
       "Title": "BOOSE.BOOSEarchitecture.IExpressionEvaluator",
       "Summary": "<p sourcefile=\"api/BOOSE.BOOSEarchitecture.IExpressionEvaluator.yml\" sourcestartlinenumber=\"1\">Evaluates arithmetic expressions such as <code>2 * pi * radius</code>.\nMy own interface (not one of the BOOSE interfaces), so <xref href=\"BOOSE.BOOSEarchitecture.StoredProgram\" data-throw-if-not-resolved=\"false\"></xref>\ndepends on an abstraction and a different evaluator could be swapped in.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.BOOSEarchitecture.IShapeDrawing.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.BOOSEarchitecture.IShapeDrawing.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.BOOSEarchitecture.IShapeDrawing",
+      "Summary": "<p sourcefile=\"api/BOOSE.BOOSEarchitecture.IShapeDrawing.yml\" sourcestartlinenumber=\"1\">My fifth interface of my own: extra shapes that are not in the BOOSE <code>ICanvas</code> interface.\nThe polygon, star, ellipse and arc commands work with any canvas that implements it.\nShapes are drawn in the pen colour and width, and filled when fill is on (except arcs).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.BOOSEarchitecture.ITurtle.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.BOOSEarchitecture.ITurtle.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.BOOSEarchitecture.ITurtle",
+      "Summary": "<p sourcefile=\"api/BOOSE.BOOSEarchitecture.ITurtle.yml\" sourcestartlinenumber=\"1\">My fourth interface of my own: turtle graphics. The pen has a heading (the direction it faces)\nand can be lifted or put down, so a program can draw by moving forward and turning, like a turtle\ncarrying a pen. The turtle commands work with any canvas that implements this interface.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -179,6 +231,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.BOOSEarchitecture.SyntaxChecker.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.BOOSEarchitecture.SyntaxChecker.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.BOOSEarchitecture.SyntaxChecker",
+      "Summary": "<p sourcefile=\"api/BOOSE.BOOSEarchitecture.SyntaxChecker.yml\" sourcestartlinenumber=\"1\">Additional feature (the Check button): parses a program to find syntax errors without running it,\nso nothing is drawn and endless loops cannot happen. It uses its own <xref href=\"BOOSE.BOOSEarchitecture.StoredProgram\" data-throw-if-not-resolved=\"false\"></xref>,\nso the program that the Run button uses is not changed. Errors that only happen while running\n(for example a colour value over 255 or dividing by zero) are not found.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/BOOSE.BOOSEarchitecture.VariableFactory.yml",
       "output": {
         ".html": {
@@ -207,6 +273,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.Arc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.Arc.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.Arc",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.Arc.yml\" sourcestartlinenumber=\"1\">Draws part of a circle centred on the pen. Syntax: <code>arc radius,start,sweep</code>, with the angles in degrees\nmeasured clockwise from the right, e.g. <code>arc 50,0,180</code> draws the bottom half of a circle.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/BOOSE.Commands.ArrayCommand.yml",
       "output": {
         ".html": {
@@ -232,6 +312,34 @@
       "IsMRef": true,
       "Title": "BOOSE.Commands.Assign",
       "Summary": "<p sourcefile=\"api/BOOSE.Commands.Assign.yml\" sourcestartlinenumber=\"1\">Gives an existing variable a new value. Syntax: <code>name = expression</code>, e.g. <code>width = 2*radius</code>.\nThe parser makes this command (through the factory, as &quot;assign&quot;) for any line whose text before '='\nis a single name.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.Back.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.Back.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.Back",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.Back.yml\" sourcestartlinenumber=\"1\">Moves the pen backwards (opposite to the way it faces). Syntax: <code>back distance</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.Background.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.Background.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.Background",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.Background.yml\" sourcestartlinenumber=\"1\">Additional feature: changes the background colour and fills the canvas with it.\nSyntax: <code>background r,g,b</code>. Use it at the start of a program, because it wipes anything already drawn.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -291,6 +399,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.ClearCanvas.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.ClearCanvas.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.ClearCanvas",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.ClearCanvas.yml\" sourcestartlinenumber=\"1\">Additional feature: wipes the drawing from inside a program, leaving the background colour.\nThe pen keeps its position, colour and settings. Syntax: <code>clear</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/BOOSE.Commands.Command.yml",
       "output": {
         ".html": {
@@ -330,6 +452,20 @@
       "IsMRef": true,
       "Title": "BOOSE.Commands.DrawTo",
       "Summary": "<p sourcefile=\"api/BOOSE.Commands.DrawTo.yml\" sourcestartlinenumber=\"1\">&quot;drawto x,y&quot; - draws a line from the pen's position to (x, y), then moves the pen there.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.Ellipse.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.Ellipse.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.Ellipse",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.Ellipse.yml\" sourcestartlinenumber=\"1\">Draws an ellipse centred on the pen. Syntax: <code>ellipse width,height</code>.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -375,6 +511,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.ExtraShapeCommand.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.ExtraShapeCommand.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.ExtraShapeCommand",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.ExtraShapeCommand.yml\" sourcestartlinenumber=\"1\">Base class for the extra shape commands (additional feature): polygon, star, ellipse and arc.\nThey work with any canvas that implements <xref href=\"BOOSE.BOOSEarchitecture.IShapeDrawing\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/BOOSE.Commands.Fill.yml",
       "output": {
         ".html": {
@@ -389,6 +539,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.FontSize.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.FontSize.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.FontSize",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.FontSize.yml\" sourcestartlinenumber=\"1\">Additional feature: sets the size of the text drawn by <code>write</code>. Syntax: <code>fontsize size</code>\n(6 to 72; it goes back to 12 at the start of every run).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/BOOSE.Commands.For.yml",
       "output": {
         ".html": {
@@ -400,6 +564,20 @@
       "IsMRef": true,
       "Title": "BOOSE.Commands.For",
       "Summary": "<p sourcefile=\"api/BOOSE.Commands.For.yml\" sourcestartlinenumber=\"1\">Repeats a block of commands with a counter.</p>\n<pre><code class=\"lang-csharp\">for count = 1 to 10 step 2\n    ...\nend for</code></pre>\n<p sourcefile=\"api/BOOSE.Commands.For.yml\" sourcestartlinenumber=\"7\"><code>step</code> is optional (default 1) and can be negative to count down. The counter variable is\ncreated automatically if it has not been declared, and can be used inside the loop.\nThe start, end and step are worked out once, when the loop starts.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.Forward.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.Forward.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.Forward",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.Forward.yml\" sourcestartlinenumber=\"1\">Moves the pen forward in the direction it faces, drawing if the pen is down. Syntax: <code>forward distance</code>.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -487,6 +665,34 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.PenDown.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.PenDown.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.PenDown",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.PenDown.yml\" sourcestartlinenumber=\"1\">Puts the pen down, so forward and back draw again. Syntax: <code>pendown</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.PenUp.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.PenUp.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.PenUp",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.PenUp.yml\" sourcestartlinenumber=\"1\">Lifts the pen, so forward and back move without drawing. Syntax: <code>penup</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/BOOSE.Commands.PenWidth.yml",
       "output": {
         ".html": {
@@ -512,6 +718,20 @@
       "IsMRef": true,
       "Title": "BOOSE.Commands.Poke",
       "Summary": "<p sourcefile=\"api/BOOSE.Commands.Poke.yml\" sourcestartlinenumber=\"1\">Stores a value in an array cell. Syntax: <code>poke array index = value</code>, e.g. <code>poke nums 5 = 99</code>.\nThe index and the value can be expressions.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.Polygon.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.Polygon.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.Polygon",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.Polygon.yml\" sourcestartlinenumber=\"1\">Draws a regular polygon centred on the pen, with a corner at the top. Syntax: <code>polygon sides,radius</code>,\ne.g. <code>polygon 6,50</code> for a hexagon. Sides must be 3 to 100.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -543,6 +763,34 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.SetHeading.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.SetHeading.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.SetHeading",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.SetHeading.yml\" sourcestartlinenumber=\"1\">Sets the direction the pen faces: 0 right, 90 down, 180 left, 270 up. Syntax: <code>heading degrees</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.Star.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.Star.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.Star",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.Star.yml\" sourcestartlinenumber=\"1\">Draws a star centred on the pen, with a point at the top. Syntax: <code>star points,radius</code>,\ne.g. <code>star 5,60</code>. The inner corners are 40% of the radius. Points must be 3 to 50.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/BOOSE.Commands.Tri.yml",
       "output": {
         ".html": {
@@ -554,6 +802,34 @@
       "IsMRef": true,
       "Title": "BOOSE.Commands.Tri",
       "Summary": "<p sourcefile=\"api/BOOSE.Commands.Tri.yml\" sourcestartlinenumber=\"1\">Draws a triangle of the given width and height at the pen position.\nSyntax: <code>tri width,height</code></p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.Turn.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.Turn.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.Turn",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.Turn.yml\" sourcestartlinenumber=\"1\">Turns the pen clockwise on the screen (a negative angle turns anticlockwise). Syntax: <code>turn degrees</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Commands.TurtleCommand.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Commands.TurtleCommand.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Commands.TurtleCommand",
+      "Summary": "<p sourcefile=\"api/BOOSE.Commands.TurtleCommand.yml\" sourcestartlinenumber=\"1\">Base class for the turtle graphics commands (additional feature): forward, back, turn, heading,\npenup and pendown. They work with any canvas that implements <xref href=\"BOOSE.BOOSEarchitecture.ITurtle\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -875,7 +1151,21 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BOOSE.Rendering.AppCanvas",
-      "Summary": "<p sourcefile=\"api/BOOSE.Rendering.AppCanvas.yml\" sourcestartlinenumber=\"1\">An <xref href=\"BOOSE.Interfaces.ICanvas\" data-throw-if-not-resolved=\"false\"></xref> that draws on a <xref href=\"System.Drawing.Bitmap\" data-throw-if-not-resolved=\"false\"></xref> using GDI+.\nIt keeps the pen position (<xref href=\"BOOSE.Rendering.AppCanvas.Xpos\" data-throw-if-not-resolved=\"false\"></xref>, <xref href=\"BOOSE.Rendering.AppCanvas.Ypos\" data-throw-if-not-resolved=\"false\"></xref>) and pen colour, and implements\n<xref href=\"BOOSE.BOOSEarchitecture.IDrawingStyle\" data-throw-if-not-resolved=\"false\"></xref> for filled shapes and the pen width.</p>\n"
+      "Summary": "<p sourcefile=\"api/BOOSE.Rendering.AppCanvas.yml\" sourcestartlinenumber=\"1\">An <xref href=\"BOOSE.Interfaces.ICanvas\" data-throw-if-not-resolved=\"false\"></xref> that draws on a <xref href=\"System.Drawing.Bitmap\" data-throw-if-not-resolved=\"false\"></xref> using GDI+.\nIt keeps the pen position (<xref href=\"BOOSE.Rendering.AppCanvas.Xpos\" data-throw-if-not-resolved=\"false\"></xref>, <xref href=\"BOOSE.Rendering.AppCanvas.Ypos\" data-throw-if-not-resolved=\"false\"></xref>) and pen colour, and implements\n<xref href=\"BOOSE.BOOSEarchitecture.IDrawingStyle\" data-throw-if-not-resolved=\"false\"></xref> for filled shapes and the pen width, <xref href=\"BOOSE.BOOSEarchitecture.ITurtle\" data-throw-if-not-resolved=\"false\"></xref> for turtle graphics,\nand <xref href=\"BOOSE.BOOSEarchitecture.IShapeDrawing\" data-throw-if-not-resolved=\"false\"></xref> for polygons, stars, ellipses and arcs.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Rendering.CanvasExport.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Rendering.CanvasExport.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Rendering.CanvasExport",
+      "Summary": "<p sourcefile=\"api/BOOSE.Rendering.CanvasExport.yml\" sourcestartlinenumber=\"1\">Additional feature (the Export PNG button): saves what is on a canvas as a PNG image.\nKept in the library, not the window, so it can be unit tested.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -918,6 +1208,20 @@
       "IsMRef": true,
       "Title": "BOOSE.Tests.ArrayTests",
       "Summary": "<p sourcefile=\"api/BOOSE.Tests.ArrayTests.yml\" sourcestartlinenumber=\"1\">Unit tests for int and real arrays, poke, peek, and joining text in write.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Tests.CanvasCommandTests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Tests.CanvasCommandTests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Tests.CanvasCommandTests",
+      "Summary": "<p sourcefile=\"api/BOOSE.Tests.CanvasCommandTests.yml\" sourcestartlinenumber=\"1\">Unit tests for the canvas commands background, clear and fontsize (additional feature).</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -977,6 +1281,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Tests.ExportAndCheckTests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Tests.ExportAndCheckTests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Tests.ExportAndCheckTests",
+      "Summary": "<p sourcefile=\"api/BOOSE.Tests.ExportAndCheckTests.yml\" sourcestartlinenumber=\"1\">Unit tests for exporting the canvas as PNG and for the syntax checker (additional feature).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/BOOSE.Tests.ExpressionEvaluatorTests.yml",
       "output": {
         ".html": {
@@ -988,6 +1306,20 @@
       "IsMRef": true,
       "Title": "BOOSE.Tests.ExpressionEvaluatorTests",
       "Summary": "<p sourcefile=\"api/BOOSE.Tests.ExpressionEvaluatorTests.yml\" sourcestartlinenumber=\"1\">Unit tests for <xref href=\"BOOSE.BOOSEarchitecture.ExpressionEvaluator\" data-throw-if-not-resolved=\"false\"></xref> on its own, without the parser or canvas.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Tests.ExtraShapeTests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Tests.ExtraShapeTests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Tests.ExtraShapeTests",
+      "Summary": "<p sourcefile=\"api/BOOSE.Tests.ExtraShapeTests.yml\" sourcestartlinenumber=\"1\">Unit tests for the extra shapes: polygon, star, ellipse and arc (additional feature).</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -1016,6 +1348,20 @@
       "IsMRef": true,
       "Title": "BOOSE.Tests.LoopTests",
       "Summary": "<p sourcefile=\"api/BOOSE.Tests.LoopTests.yml\" sourcestartlinenumber=\"1\">Unit tests for while and for loops.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Tests.MathFunctionTests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Tests.MathFunctionTests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Tests.MathFunctionTests",
+      "Summary": "<p sourcefile=\"api/BOOSE.Tests.MathFunctionTests.yml\" sourcestartlinenumber=\"1\">Unit tests for the maths functions in expressions (additional feature).</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -1089,6 +1435,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/BOOSE.Tests.TurtleTests.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/BOOSE.Tests.TurtleTests.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "BOOSE.Tests.TurtleTests",
+      "Summary": "<p sourcefile=\"api/BOOSE.Tests.TurtleTests.yml\" sourcestartlinenumber=\"1\">Unit tests for turtle graphics: forward, back, turn, heading, penup and pendown (additional feature).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/BOOSE.Tests.VariableTests.yml",
       "output": {
         ".html": {
@@ -1127,7 +1487,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "BOOSEApp.Form1",
-      "Summary": "<p sourcefile=\"api/BOOSEApp.Form1.yml\" sourcestartlinenumber=\"1\">Main window of the BOOSE interpreter: a box to type or load a BOOSE program,\nRun / Clear / Load / Save buttons, an output box for messages and errors, and the drawing area.\nThe window only handles the user interface; parsing and running are done by the Boose library.</p>\n"
+      "Summary": "<p sourcefile=\"api/BOOSEApp.Form1.yml\" sourcestartlinenumber=\"1\">Main window of the BOOSE interpreter: a box to type or load a BOOSE program,\nRun / Check / Clear / Load / Save / Export PNG buttons, an output box for messages and errors, and the drawing area.\nThe window only handles the user interface; parsing and running are done by the Boose library.</p>\n"
     },
     {
       "type": "ManagedReference",

@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Interface IDrawingStyle | Assignment Documentation ">
       
-      <meta name="description" content="My third interface of my own: drawing style settings that are not in the BOOSE ICanvas interface (which must not be changed). The fill and penwidth commands work with any canvas that implements this interface, so the BOOSE interfaces stay exactly as provided.">
+      <meta name="description" content="My third interface of my own: drawing style settings that are not in the BOOSE ICanvas interface (which must not be changed). The fill, penwidth, background and fontsize commands work with any canvas that implements this interface, so the BOOSE interfaces stay exactly as provided.">
       <link rel="icon" href="../favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -96,7 +96,7 @@
 
   <h1 id="BOOSE_BOOSEarchitecture_IDrawingStyle" data-uid="BOOSE.BOOSEarchitecture.IDrawingStyle" class="text-break">
     <span dir="auto">Interface IDrawingStyle</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/BOOSEarchitecture/IDrawingStyle.cs/#L8"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/BOOSEarchitecture/IDrawingStyle.cs/#L9"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -105,8 +105,9 @@
   </div>
 
   <div class="markdown summary"><p>My third interface of my own: drawing style settings that are not in the BOOSE <code>ICanvas</code>
-interface (which must not be changed). The <code>fill</code> and <code>penwidth</code> commands work with any
-canvas that implements this interface, so the BOOSE interfaces stay exactly as provided.</p>
+interface (which must not be changed). The <code>fill</code>, <code>penwidth</code>, <code>background</code> and
+<code>fontsize</code> commands work with any canvas that implements this interface, so the BOOSE
+interfaces stay exactly as provided.</p>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -134,7 +135,7 @@ canvas that implements this interface, so the BOOSE interfaces stay exactly as p
 
   <h3 id="BOOSE_BOOSEarchitecture_IDrawingStyle_Fill" data-uid="BOOSE.BOOSEarchitecture.IDrawingStyle.Fill">
     <span dir="auto">Fill</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/BOOSEarchitecture/IDrawingStyle.cs/#L11"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/BOOSEarchitecture/IDrawingStyle.cs/#L12"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>True if circle, rect and tri should be drawn filled instead of as outlines.</p>
@@ -162,11 +163,49 @@ canvas that implements this interface, so the BOOSE interfaces stay exactly as p
 
 
 
+  <a id="BOOSE_BOOSEarchitecture_IDrawingStyle_FontSize_" data-uid="BOOSE.BOOSEarchitecture.IDrawingStyle.FontSize*" data-overload></a>
+
+  <h3 id="BOOSE_BOOSEarchitecture_IDrawingStyle_FontSize" data-uid="BOOSE.BOOSEarchitecture.IDrawingStyle.FontSize">
+    <span dir="auto">FontSize</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/BOOSEarchitecture/IDrawingStyle.cs/#L20"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The size of the text drawn by <code>write</code>, in points.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">int FontSize { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BOOSE.Exceptions.CanvasException.html">CanvasException</a></dt>
+    <dd><p>Thrown when set to a size that is not allowed.</p>
+</dd>
+  </dl>
+
+
+
   <a id="BOOSE_BOOSEarchitecture_IDrawingStyle_PenWidth_" data-uid="BOOSE.BOOSEarchitecture.IDrawingStyle.PenWidth*" data-overload></a>
 
   <h3 id="BOOSE_BOOSEarchitecture_IDrawingStyle_PenWidth" data-uid="BOOSE.BOOSEarchitecture.IDrawingStyle.PenWidth">
     <span dir="auto">PenWidth</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/BOOSEarchitecture/IDrawingStyle.cs/#L15"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/BOOSEarchitecture/IDrawingStyle.cs/#L16"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>The width of the pen in pixels.</p>
@@ -195,6 +234,55 @@ canvas that implements this interface, so the BOOSE interfaces stay exactly as p
   <dl class="parameters">
     <dt><a class="xref" href="BOOSE.Exceptions.CanvasException.html">CanvasException</a></dt>
     <dd><p>Thrown when set to a width that is not allowed.</p>
+</dd>
+  </dl>
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BOOSE_BOOSEarchitecture_IDrawingStyle_SetBackground_" data-uid="BOOSE.BOOSEarchitecture.IDrawingStyle.SetBackground*" data-overload></a>
+
+  <h3 id="BOOSE_BOOSEarchitecture_IDrawingStyle_SetBackground_System_Int32_System_Int32_System_Int32_" data-uid="BOOSE.BOOSEarchitecture.IDrawingStyle.SetBackground(System.Int32,System.Int32,System.Int32)">
+    <span dir="auto">SetBackground(int, int, int)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/BOOSEarchitecture/IDrawingStyle.cs/#L27"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Changes the background colour and fills the whole canvas with it (anything drawn is wiped).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">void SetBackground(int red, int green, int blue)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>red</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Red, 0 to 255.</p>
+</dd>
+    <dt><code>green</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Green, 0 to 255.</p>
+</dd>
+    <dt><code>blue</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Blue, 0 to 255.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="BOOSE.Exceptions.CanvasException.html">CanvasException</a></dt>
+    <dd><p>Thrown if a value is outside 0 to 255.</p>
 </dd>
   </dl>
 

@@ -104,7 +104,14 @@ Classes
       <dt><a class="xref" href="BOOSE.Rendering.AppCanvas.html">AppCanvas</a></dt>
       <dd><p>An <a class="xref" href="BOOSE.Interfaces.ICanvas.html">ICanvas</a> that draws on a <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.drawing.bitmap">Bitmap</a> using GDI+.
 It keeps the pen position (<a class="xref" href="BOOSE.Rendering.AppCanvas.html#BOOSE_Rendering_AppCanvas_Xpos">Xpos</a>, <a class="xref" href="BOOSE.Rendering.AppCanvas.html#BOOSE_Rendering_AppCanvas_Ypos">Ypos</a>) and pen colour, and implements
-<a class="xref" href="BOOSE.BOOSEarchitecture.IDrawingStyle.html">IDrawingStyle</a> for filled shapes and the pen width.</p>
+<a class="xref" href="BOOSE.BOOSEarchitecture.IDrawingStyle.html">IDrawingStyle</a> for filled shapes and the pen width, <a class="xref" href="BOOSE.BOOSEarchitecture.ITurtle.html">ITurtle</a> for turtle graphics,
+and <a class="xref" href="BOOSE.BOOSEarchitecture.IShapeDrawing.html">IShapeDrawing</a> for polygons, stars, ellipses and arcs.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="BOOSE.Rendering.CanvasExport.html">CanvasExport</a></dt>
+      <dd><p>Additional feature (the Export PNG button): saves what is on a canvas as a PNG image.
+Kept in the library, not the window, so it can be unit tested.</p>
 </dd>
     </dl>
 

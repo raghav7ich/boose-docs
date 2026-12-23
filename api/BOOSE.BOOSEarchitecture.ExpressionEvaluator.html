@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class ExpressionEvaluator | Assignment Documentation ">
       
-      <meta name="description" content="A small recursive-descent evaluator for BOOSE arithmetic and conditions. Supports numbers, variable names, + - * / %, unary minus, brackets, comparisons (&amp;lt; &amp;gt; &amp;lt;= &amp;gt;= = == != &amp;lt;&amp;gt;) and logic (&amp;amp;&amp;amp; ||), with the normal precedence. A comparison gives 1 for true and 0 for false. or         := and        (&#39;||&#39; and)* and        := comparison (&#39;&amp;amp;&amp;amp;&#39; comparison)* comparison := expression ((&#39;&amp;lt;=&#39; | &#39;&amp;gt;=&#39; | &#39;==&#39; | &#39;!=&#39; | &#39;&amp;lt;&amp;gt;&#39; | &#39;&amp;lt;&#39; | &#39;&amp;gt;&#39; | &#39;=&#39;) expression)? expression := term   ((&#39;+&#39; | &#39;-&#39;) term)* term       := factor ((&#39;*&#39; | &#39;/&#39; | &#39;%&#39;) factor)* factor     := (&#39;+&#39; | &#39;-&#39;) factor | number | name | &#39;(&#39; or &#39;)&#39;">
+      <meta name="description" content="A small recursive-descent evaluator for BOOSE arithmetic and conditions. Supports numbers, variable names, + - * / %, unary minus, brackets, comparisons (&amp;lt; &amp;gt; &amp;lt;= &amp;gt;= = == != &amp;lt;&amp;gt;) and logic (&amp;amp;&amp;amp; ||), with the normal precedence. A comparison gives 1 for true and 0 for false. It also has maths functions (additional feature): sqrt, abs, sin, cos, tan (in degrees), round, floor, min, max, pow and random(low, high). or         := and        (&#39;||&#39; and)* and        := comparison (&#39;&amp;amp;&amp;amp;&#39; comparison)* comparison := expression ((&#39;&amp;lt;=&#39; | &#39;&amp;gt;=&#39; | &#39;==&#39; | &#39;!=&#39; | &#39;&amp;lt;&amp;gt;&#39; | &#39;&amp;lt;&#39; | &#39;&amp;gt;&#39; | &#39;=&#39;) expression)? expression := term   ((&#39;+&#39; | &#39;-&#39;) term)* term       := factor ((&#39;*&#39; | &#39;/&#39; | &#39;%&#39;) factor)* factor     := (&#39;+&#39; | &#39;-&#39;) factor | number | name | name &#39;(&#39; [or (&#39;,&#39; or)*] &#39;)&#39; | &#39;(&#39; or &#39;)&#39;">
       <link rel="icon" href="../favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -96,7 +96,7 @@
 
   <h1 id="BOOSE_BOOSEarchitecture_ExpressionEvaluator" data-uid="BOOSE.BOOSEarchitecture.ExpressionEvaluator" class="text-break">
     <span dir="auto">Class ExpressionEvaluator</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/BOOSEarchitecture/ExpressionEvaluator.cs/#L20"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/BOOSEarchitecture/ExpressionEvaluator.cs/#L22"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -107,13 +107,15 @@
   <div class="markdown summary"><p>A small recursive-descent evaluator for BOOSE arithmetic and conditions.
 Supports numbers, variable names, + - * / %, unary minus, brackets,
 comparisons (&lt; &gt; &lt;= &gt;= = == != &lt;&gt;) and logic (&amp;&amp; ||),
-with the normal precedence. A comparison gives 1 for true and 0 for false.</p>
+with the normal precedence. A comparison gives 1 for true and 0 for false.
+It also has maths functions (additional feature): sqrt, abs, sin, cos, tan (in degrees),
+round, floor, min, max, pow and random(low, high).</p>
 <pre><code class="lang-csharp">or         := and        ('||' and)*
 and        := comparison ('&amp;&amp;' comparison)*
 comparison := expression (('&lt;=' | '&gt;=' | '==' | '!=' | '&lt;&gt;' | '&lt;' | '&gt;' | '=') expression)?
 expression := term   (('+' | '-') term)*
 term       := factor (('*' | '/' | '%') factor)*
-factor     := ('+' | '-') factor | number | name | '(' or ')'</code></pre>
+factor     := ('+' | '-') factor | number | name | name '(' [or (',' or)*] ')' | '(' or ')'</code></pre>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -171,6 +173,77 @@ factor     := ('+' | '-') factor | number | name | '(' or ')'</code></pre>
 
 
 
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="BOOSE_BOOSEarchitecture_ExpressionEvaluator__ctor_" data-uid="BOOSE.BOOSEarchitecture.ExpressionEvaluator.#ctor*" data-overload></a>
+
+  <h3 id="BOOSE_BOOSEarchitecture_ExpressionEvaluator__ctor" data-uid="BOOSE.BOOSEarchitecture.ExpressionEvaluator.#ctor">
+    <span dir="auto">ExpressionEvaluator()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/BOOSEarchitecture/ExpressionEvaluator.cs/#L30"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates an evaluator whose <code>random</code> function gives different numbers each run.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ExpressionEvaluator()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_BOOSEarchitecture_ExpressionEvaluator__ctor_" data-uid="BOOSE.BOOSEarchitecture.ExpressionEvaluator.#ctor*" data-overload></a>
+
+  <h3 id="BOOSE_BOOSEarchitecture_ExpressionEvaluator__ctor_System_Random_" data-uid="BOOSE.BOOSEarchitecture.ExpressionEvaluator.#ctor(System.Random)">
+    <span dir="auto">ExpressionEvaluator(Random)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/BOOSEarchitecture/ExpressionEvaluator.cs/#L38"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates an evaluator that uses the given random number generator for <code>random(low, high)</code>
+(a generator with a fixed seed makes the results repeatable in unit tests).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ExpressionEvaluator(Random random)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>random</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.random">Random</a></dt>
+    <dd><p>The random number generator to use.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p>Thrown if <code class="paramref">random</code> is null.</p>
+</dd>
+  </dl>
+
+
+
   <h2 class="section" id="methods">Methods
 </h2>
 
@@ -179,7 +252,7 @@ factor     := ('+' | '-') factor | number | name | '(' or ')'</code></pre>
 
   <h3 id="BOOSE_BOOSEarchitecture_ExpressionEvaluator_Evaluate_System_String_System_Func_System_String_System_Double__" data-uid="BOOSE.BOOSEarchitecture.ExpressionEvaluator.Evaluate(System.String,System.Func{System.String,System.Double})">
     <span dir="auto">Evaluate(string, Func&lt;string, double&gt;)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/BOOSEarchitecture/ExpressionEvaluator.cs/#L27"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/Boose/BOOSEarchitecture/ExpressionEvaluator.cs/#L44"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Works out the value of an expression.</p>

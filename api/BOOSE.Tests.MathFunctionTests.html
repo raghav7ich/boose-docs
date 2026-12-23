@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class MathFunctionTests | Assignment Documentation </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class MathFunctionTests | Assignment Documentation ">
+      
+      <meta name="description" content="Unit tests for the maths functions in expressions (additional feature).">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/new/feature6-documentation/apiSpec/new?filename=BOOSE_Tests_MathFunctionTests.md&amp;value=---%0Auid%3A%20BOOSE.Tests.MathFunctionTests%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Binay Kumar Chand - Advanced Software Engineering Portfolio">
+            Binay Kumar Chand - Advanced Software Engineering Portfolio
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="BOOSE.Tests.MathFunctionTests">
+
+
+
+  <h1 id="BOOSE_Tests_MathFunctionTests" data-uid="BOOSE.Tests.MathFunctionTests" class="text-break">
+    <span dir="auto">Class MathFunctionTests</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/MathFunctionTests.cs/#L9"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">BOOSE</span>.<a class="xref" href="BOOSE.Tests.html">Tests</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>BOOSE.Tests.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Unit tests for the maths functions in expressions (additional feature).</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestClass]
+public class MathFunctionTests</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">MathFunctionTests</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="BOOSE_Tests_MathFunctionTests_BasicFunctions_" data-uid="BOOSE.Tests.MathFunctionTests.BasicFunctions*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_MathFunctionTests_BasicFunctions" data-uid="BOOSE.Tests.MathFunctionTests.BasicFunctions">
+    <span dir="auto">BasicFunctions()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/MathFunctionTests.cs/#L36"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\MathFunctionTests.cs&quot;, 36)]
+public void BasicFunctions()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_MathFunctionTests_Cleanup_" data-uid="BOOSE.Tests.MathFunctionTests.Cleanup*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_MathFunctionTests_Cleanup" data-uid="BOOSE.Tests.MathFunctionTests.Cleanup">
+    <span dir="auto">Cleanup()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/MathFunctionTests.cs/#L25"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestCleanup]
+public void Cleanup()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_MathFunctionTests_FunctionErrorInProgram_IsRunTimeErrorWithLine_" data-uid="BOOSE.Tests.MathFunctionTests.FunctionErrorInProgram_IsRunTimeErrorWithLine*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_MathFunctionTests_FunctionErrorInProgram_IsRunTimeErrorWithLine" data-uid="BOOSE.Tests.MathFunctionTests.FunctionErrorInProgram_IsRunTimeErrorWithLine">
+    <span dir="auto">FunctionErrorInProgram_IsRunTimeErrorWithLine()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/MathFunctionTests.cs/#L142"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\MathFunctionTests.cs&quot;, 142)]
+public void FunctionErrorInProgram_IsRunTimeErrorWithLine()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_MathFunctionTests_FunctionInWriteWithText_" data-uid="BOOSE.Tests.MathFunctionTests.FunctionInWriteWithText*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_MathFunctionTests_FunctionInWriteWithText" data-uid="BOOSE.Tests.MathFunctionTests.FunctionInWriteWithText">
+    <span dir="auto">FunctionInWriteWithText()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/MathFunctionTests.cs/#L97"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\MathFunctionTests.cs&quot;, 97)]
+public void FunctionInWriteWithText()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_MathFunctionTests_FunctionsCanBeNestedAndUsedInSums_" data-uid="BOOSE.Tests.MathFunctionTests.FunctionsCanBeNestedAndUsedInSums*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_MathFunctionTests_FunctionsCanBeNestedAndUsedInSums" data-uid="BOOSE.Tests.MathFunctionTests.FunctionsCanBeNestedAndUsedInSums">
+    <span dir="auto">FunctionsCanBeNestedAndUsedInSums()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/MathFunctionTests.cs/#L57"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\MathFunctionTests.cs&quot;, 57)]
+public void FunctionsCanBeNestedAndUsedInSums()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_MathFunctionTests_FunctionsWorkWithVariables_" data-uid="BOOSE.Tests.MathFunctionTests.FunctionsWorkWithVariables*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_MathFunctionTests_FunctionsWorkWithVariables" data-uid="BOOSE.Tests.MathFunctionTests.FunctionsWorkWithVariables">
+    <span dir="auto">FunctionsWorkWithVariables()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/MathFunctionTests.cs/#L75"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\MathFunctionTests.cs&quot;, 75)]
+public void FunctionsWorkWithVariables()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_MathFunctionTests_FunctionWithCommaInCallArguments_" data-uid="BOOSE.Tests.MathFunctionTests.FunctionWithCommaInCallArguments*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_MathFunctionTests_FunctionWithCommaInCallArguments" data-uid="BOOSE.Tests.MathFunctionTests.FunctionWithCommaInCallArguments">
+    <span dir="auto">FunctionWithCommaInCallArguments()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/MathFunctionTests.cs/#L104"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\MathFunctionTests.cs&quot;, 104)]
+public void FunctionWithCommaInCallArguments()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_MathFunctionTests_FunctionWithCommaInsideDrawingCommand_" data-uid="BOOSE.Tests.MathFunctionTests.FunctionWithCommaInsideDrawingCommand*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_MathFunctionTests_FunctionWithCommaInsideDrawingCommand" data-uid="BOOSE.Tests.MathFunctionTests.FunctionWithCommaInsideDrawingCommand">
+    <span dir="auto">FunctionWithCommaInsideDrawingCommand()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/MathFunctionTests.cs/#L89"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\MathFunctionTests.cs&quot;, 89)]
+public void FunctionWithCommaInsideDrawingCommand()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_MathFunctionTests_MissingBracket_ThrowsVarException_" data-uid="BOOSE.Tests.MathFunctionTests.MissingBracket_ThrowsVarException*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_MathFunctionTests_MissingBracket_ThrowsVarException" data-uid="BOOSE.Tests.MathFunctionTests.MissingBracket_ThrowsVarException">
+    <span dir="auto">MissingBracket_ThrowsVarException()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/MathFunctionTests.cs/#L130"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\MathFunctionTests.cs&quot;, 130)]
+public void MissingBracket_ThrowsVarException()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_MathFunctionTests_Random_StaysBetweenLowAndHigh_" data-uid="BOOSE.Tests.MathFunctionTests.Random_StaysBetweenLowAndHigh*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_MathFunctionTests_Random_StaysBetweenLowAndHigh" data-uid="BOOSE.Tests.MathFunctionTests.Random_StaysBetweenLowAndHigh">
+    <span dir="auto">Random_StaysBetweenLowAndHigh()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/MathFunctionTests.cs/#L64"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\MathFunctionTests.cs&quot;, 64)]
+public void Random_StaysBetweenLowAndHigh()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_MathFunctionTests_RandomWithLowBiggerThanHigh_ThrowsVarException_" data-uid="BOOSE.Tests.MathFunctionTests.RandomWithLowBiggerThanHigh_ThrowsVarException*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_MathFunctionTests_RandomWithLowBiggerThanHigh_ThrowsVarException" data-uid="BOOSE.Tests.MathFunctionTests.RandomWithLowBiggerThanHigh_ThrowsVarException">
+    <span dir="auto">RandomWithLowBiggerThanHigh_ThrowsVarException()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/MathFunctionTests.cs/#L136"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\MathFunctionTests.cs&quot;, 136)]
+public void RandomWithLowBiggerThanHigh_ThrowsVarException()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_MathFunctionTests_Setup_" data-uid="BOOSE.Tests.MathFunctionTests.Setup*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_MathFunctionTests_Setup" data-uid="BOOSE.Tests.MathFunctionTests.Setup">
+    <span dir="auto">Setup()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/MathFunctionTests.cs/#L17"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestInitialize]
+public void Setup()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_MathFunctionTests_SquareRootOfNegative_ThrowsVarException_" data-uid="BOOSE.Tests.MathFunctionTests.SquareRootOfNegative_ThrowsVarException*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_MathFunctionTests_SquareRootOfNegative_ThrowsVarException" data-uid="BOOSE.Tests.MathFunctionTests.SquareRootOfNegative_ThrowsVarException">
+    <span dir="auto">SquareRootOfNegative_ThrowsVarException()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/MathFunctionTests.cs/#L117"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\MathFunctionTests.cs&quot;, 117)]
+public void SquareRootOfNegative_ThrowsVarException()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_MathFunctionTests_TrigonometryUsesDegrees_" data-uid="BOOSE.Tests.MathFunctionTests.TrigonometryUsesDegrees*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_MathFunctionTests_TrigonometryUsesDegrees" data-uid="BOOSE.Tests.MathFunctionTests.TrigonometryUsesDegrees">
+    <span dir="auto">TrigonometryUsesDegrees()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/MathFunctionTests.cs/#L48"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\MathFunctionTests.cs&quot;, 48)]
+public void TrigonometryUsesDegrees()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_MathFunctionTests_UnknownFunction_ThrowsVarException_" data-uid="BOOSE.Tests.MathFunctionTests.UnknownFunction_ThrowsVarException*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_MathFunctionTests_UnknownFunction_ThrowsVarException" data-uid="BOOSE.Tests.MathFunctionTests.UnknownFunction_ThrowsVarException">
+    <span dir="auto">UnknownFunction_ThrowsVarException()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/MathFunctionTests.cs/#L111"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\MathFunctionTests.cs&quot;, 111)]
+public void UnknownFunction_ThrowsVarException()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_MathFunctionTests_VariableWithAFunctionName_StillWorks_" data-uid="BOOSE.Tests.MathFunctionTests.VariableWithAFunctionName_StillWorks*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_MathFunctionTests_VariableWithAFunctionName_StillWorks" data-uid="BOOSE.Tests.MathFunctionTests.VariableWithAFunctionName_StillWorks">
+    <span dir="auto">VariableWithAFunctionName_StillWorks()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/MathFunctionTests.cs/#L82"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\MathFunctionTests.cs&quot;, 82)]
+public void VariableWithAFunctionName_StillWorks()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="BOOSE_Tests_MathFunctionTests_WrongNumberOfValues_ThrowsVarException_" data-uid="BOOSE.Tests.MathFunctionTests.WrongNumberOfValues_ThrowsVarException*" data-overload></a>
+
+  <h3 id="BOOSE_Tests_MathFunctionTests_WrongNumberOfValues_ThrowsVarException" data-uid="BOOSE.Tests.MathFunctionTests.WrongNumberOfValues_ThrowsVarException">
+    <span dir="auto">WrongNumberOfValues_ThrowsVarException()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/2026ASE/2026aseassignment-aseportfolio-raghav7ich/blob/feature6-documentation/02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSE.Tests/MathFunctionTests.cs/#L123"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TestMethod(&quot;C:\\Users\\Administrator\\source\\repos\\2026aseassignment-aseportfolio-raghav7ich\\02Assignment2_BOOSE_ProgrammingLanguage\\BOOSEInterpreter\\BOOSE.Tests\\MathFunctionTests.cs&quot;, 123)]
+public void WrongNumberOfValues_ThrowsVarException()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -247,6 +247,7 @@ See the assignment spec for details. You are expected to implement a 3D star cha
 <ul>
 <li><a href="01Assignment1_AIprogramming_3DstarChart/AI_programming_log.html">AI programming log</a> - programming prompts and full AI responses, with my explanation and critique for each feature.</li>
 <li><a href="01Assignment1_AIprogramming_3DstarChart/AI_domainExpert_log.html">AI domain expert log</a> - astronomy prompts (star catalogue names, spectral classes, bearing and path).</li>
+<li><a href="02Assignment2_BOOSE_ProgrammingLanguage/AI_domainExpert_log.html">AI domain expert log</a> - programming-language and interpreter theory (parsing, grammars, control flow, call stack, scope, arrays), checked against my interpreter.</li>
 </ul>
 <h3 id="data-source">Data source</h3>
 <p>HYG Database v4.2 by David Nash (astronexus.com), licensed CC BY-SA 4.0: <a href="https://codeberg.org/astronexus/hyg">https://codeberg.org/astronexus/hyg</a></p>
@@ -264,8 +265,384 @@ See the assignment spec for details. You are expected to implement a 3D star cha
 <li>Git and GitHub (Classroom50 repo), one branch and pull request per feature</li>
 <li>AI: Claude (Anthropic) used through the claude.ai website (cloud LLM, not a local LLM)</li>
 </ul>
-<h2 id="assignment-2-boose-programming-language-interpreter">Assignment 2: BOOSE Programming Language interpreter</h2>
-<p>See the assignment spec for details. You are expected to implement an interpreter for the BOOSE programming language. The interpreter should be able to parse and execute BOOSE code, handling various constructs such as variables, loops, conditionals, and functions.</p>
+<h2 id="assignment-2---boose-programming-language-interpreter">Assignment 2 - BOOSE Programming Language Interpreter</h2>
+<h3 id="project-description-1">Project description</h3>
+<p>A compiler and run-time for the BOOSE drawing language, written in C# (.NET 10) with a Windows Forms front end. A BOOSE program is typed or loaded into the code box; the <strong>parser</strong> turns every line into a command object (syntax errors on every line are reported together, with line numbers, before anything runs), and the <strong>stored program</strong> then runs the commands, drawing on a bitmap shown in the window. Run-time errors are reported with the line that failed and the kind of error.</p>
+<p>It is built on the provided BOOSE interfaces (<code>ICanvas</code>, <code>ICommand</code>, <code>ICommandFactory</code>, <code>IEvaluation</code>, <code>IParser</code>, <code>IStoredProgram</code>) and exceptions, which are used <strong>unchanged</strong>. Every example program in all five BOOSEexamplePrograms folders runs (see the screenshots below).</p>
+<ul>
+<li><strong>Documentation site:</strong> <a href="https://raghav7ich.github.io/boose-docs/">https://raghav7ich.github.io/boose-docs/</a> (built with DocFX from the XML comments; hosted in my own public repo because the Classroom repo does not allow students to change the GitHub Pages settings)</li>
+<li><strong>Unit tests:</strong> 243 MSTest tests, all passing in the Visual Studio Test Explorer</li>
+</ul>
+<h3 id="how-to-run-1">How to run</h3>
+<ol>
+<li>Open <code>02Assignment2_BOOSE_ProgrammingLanguage/BOOSEInterpreter/BOOSEInterpreter.sln</code> (or <code>.slnx</code>) in Visual Studio 2026.</li>
+<li>Set <strong>BOOSEApp</strong> as the start-up project and press F5.</li>
+<li>Type a program, or click <strong>Load...</strong> and open a <code>.boose</code> file, then click <strong>Run</strong>. <strong>Check</strong> finds syntax errors without running the program; <strong>Clear</strong> clears the drawing; <strong>Save...</strong> saves the program; <strong>Export PNG...</strong> saves the drawing as a picture.</li>
+<li>To run the tests: <strong>Test &gt; Run All Tests</strong>.</li>
+</ol>
+<h3 id="boose-commands-supported">BOOSE commands supported</h3>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Commands</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Drawing</td>
+<td><code>moveto x,y</code> · <code>drawto x,y</code> · <code>circle r</code> · <code>rect w,h</code> · <code>tri w,h</code> · <code>pen r,g,b</code> / <code>pencolour r,g,b</code> · <code>write text</code> (quoted text, an expression, or both joined with <code>+</code>, e.g. <code>write &quot;£&quot;+y</code>)</td>
+</tr>
+<tr>
+<td>Variables</td>
+<td><code>int name [= expression]</code> · <code>real name [= expression]</code> · <code>name = expression</code> · expressions with <code>+ - * / %</code>, brackets and variables, anywhere a number is expected</td>
+</tr>
+<tr>
+<td>Arrays</td>
+<td><code>array int name size</code> · <code>array real name size</code> · <code>poke array index = value</code> · <code>peek variable = array index</code> (an index outside the array is a run-time error)</td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td><code>&lt;</code> <code>&gt;</code> <code>&lt;=</code> <code>&gt;=</code> <code>=</code> <code>==</code> <code>!=</code> <code>&lt;&gt;</code> and <code>&amp;&amp;</code> <code>||</code> (1 = true, 0 = false)</td>
+</tr>
+<tr>
+<td>If</td>
+<td><code>if</code> ... <code>end if</code> · <code>if</code> ... <code>else</code> ... <code>end if</code> · <code>if</code> ... <code>else if</code> ... <code>else</code> ... <code>end if</code> (can be nested)</td>
+</tr>
+<tr>
+<td>Loops</td>
+<td><code>while condition</code> ... <code>end while</code> · <code>for name = start to end [step n]</code> ... <code>end for</code> (counting up or down)</td>
+</tr>
+<tr>
+<td>Methods</td>
+<td><code>method int\|real name [int\|real param, ...]</code> ... <code>end method</code> · <code>call name arguments</code> (the method name holds the return value)</td>
+</tr>
+<tr>
+<td>Comments</td>
+<td>lines starting with <code>*</code></td>
+</tr>
+<tr>
+<td>Maths functions (extra)</td>
+<td><code>sqrt</code> <code>abs</code> <code>sin</code> <code>cos</code> <code>tan</code> (degrees) <code>round</code> <code>floor</code> <code>min</code> <code>max</code> <code>pow</code> <code>random(low,high)</code> inside any expression, e.g. <code>circle sqrt(400)</code></td>
+</tr>
+<tr>
+<td>Turtle (extra)</td>
+<td><code>forward n</code> · <code>back n</code> · <code>turn degrees</code> · <code>heading degrees</code> · <code>penup</code> · <code>pendown</code></td>
+</tr>
+<tr>
+<td>More shapes (extra)</td>
+<td><code>polygon sides,radius</code> · <code>star points,radius</code> · <code>ellipse width,height</code> · <code>arc radius,start,sweep</code></td>
+</tr>
+<tr>
+<td>Canvas (extra)</td>
+<td><code>fill on\|off</code> · <code>penwidth w</code> · <code>background r,g,b</code> · <code>clear</code> · <code>fontsize n</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="additional-features">Additional features</h3>
+<ol>
+<li><strong>Filled shapes</strong> - <code>fill on</code> / <code>fill off</code>: while fill is on, <code>circle</code>, <code>rect</code> and <code>tri</code> are drawn filled in the pen colour.</li>
+<li><strong>Pen width</strong> - <code>penwidth w</code> (1 to 50, can be an expression); it goes back to 2 at the start of every run.</li>
+<li><strong>Save button</strong> - saves the code box to a <code>.boose</code> file (UTF-8, so <code>£</code> is kept). The save/load code is in the <code>ProgramFile</code> class so it is unit tested.</li>
+<li><strong>Endless-loop protection</strong> - a program that runs more than 1,000,000 commands, or has more than 1,000 method calls inside each other, is stopped with an error instead of freezing the window.</li>
+<li><strong>Maths functions</strong> - <code>sqrt</code>, <code>abs</code>, <code>sin</code>, <code>cos</code>, <code>tan</code> (in degrees), <code>round</code>, <code>floor</code>, <code>min</code>, <code>max</code>, <code>pow</code> and <code>random(low,high)</code> can be used in any expression, including inside each other (e.g. <code>pen random(0,255),0,0</code>).</li>
+<li><strong>Turtle graphics</strong> - <code>forward</code>, <code>back</code>, <code>turn</code>, <code>heading</code>, <code>penup</code> and <code>pendown</code> draw by moving a turtle that faces a direction, which makes spirals and stars easy to draw with loops.</li>
+<li><strong>More shapes</strong> - <code>polygon</code> (regular polygons with 3 to 100 sides), <code>star</code> (3 to 50 points), <code>ellipse</code> and <code>arc</code>, all drawn around the pen; polygon, star and ellipse are filled with <code>fill on</code>.</li>
+<li><strong>Canvas commands</strong> - <code>background r,g,b</code> (a coloured canvas), <code>clear</code> (wipe the drawing from inside a program) and <code>fontsize n</code> (bigger or smaller <code>write</code> text).</li>
+<li><strong>Check button</strong> - lists every syntax error without running the program, so nothing is drawn and an endless loop is safe to check (the <code>SyntaxChecker</code> class).</li>
+<li><strong>Export PNG button</strong> - saves the drawing as a <code>.png</code> image (the <code>CanvasExport</code> class).</li>
+</ol>
+<h3 id="class-structure-1">Class structure</h3>
+<p>The solution has three projects: <strong>Boose</strong> (class library - the whole interpreter), <strong>BOOSEApp</strong> (Windows Forms - the window only) and <strong>BOOSE.Tests</strong> (MSTest unit tests). The app and the tests both reference the library; the library does not know about the window, which is what makes it testable.</p>
+<p><strong>Boose / BOOSEarchitecture</strong></p>
+<table>
+<thead>
+<tr>
+<th>Class / interface</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Parser</code> (<code>IParser</code>)</td>
+<td>Splits the program into lines, skips comments, asks the factory for each command, compiles it, and reports every syntax error (and every unclosed block) with its line number.</td>
+</tr>
+<tr>
+<td><code>CommandFactory</code> (<code>ICommandFactory</code>)</td>
+<td><strong>Factory Method</strong>: makes the right command object from a command name.</td>
+</tr>
+<tr>
+<td><code>VariableFactory</code></td>
+<td><strong>Second factory</strong>: makes <code>Int</code> / <code>Real</code> variables from a type name; used by <code>CommandFactory</code> and <code>Method</code>.</td>
+</tr>
+<tr>
+<td><code>StoredProgram</code> (<code>IStoredProgram</code>)</td>
+<td>Holds the compiled commands, variables, methods, the stack of open blocks and the call stack; runs the program with a program counter (<code>PC</code>) and catches each kind of run-time exception.</td>
+</tr>
+<tr>
+<td><code>ExpressionEvaluator</code> (<code>IExpressionEvaluator</code>)</td>
+<td>Recursive-descent evaluator for arithmetic, comparisons and logic, with normal precedence.</td>
+</tr>
+<tr>
+<td><code>BooseSettings</code></td>
+<td><strong>Singleton</strong>: the one set of interpreter limits (max steps, max call depth) every new program uses.</td>
+</tr>
+<tr>
+<td><code>ProgramFile</code></td>
+<td>Saves and loads <code>.boose</code> files.</td>
+</tr>
+<tr>
+<td><code>SyntaxChecker</code></td>
+<td>Parses a program with its own stored program to find syntax errors without running it (the Check button).</td>
+</tr>
+<tr>
+<td><code>IExpressionEvaluator</code>, <code>IBlockCommand</code>, <code>IDrawingStyle</code>, <code>ITurtle</code>, <code>IShapeDrawing</code></td>
+<td>My own interfaces (see below).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Boose / Commands</strong> (every command extends <code>Command</code>, which implements <code>ICommand</code>)</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Command</code></td>
+<td>Base class: stores the parameters (<code>Set</code>), splits and checks them and adds itself to the program (<code>Compile</code>), and leaves <code>Execute</code> and <code>CheckParameters</code> to each command.</td>
+</tr>
+<tr>
+<td><code>CanvasCommand</code></td>
+<td>Base for drawing commands: holds the <code>ICanvas</code>, checks parameter counts, evaluates parameters to numbers.</td>
+</tr>
+<tr>
+<td><code>MoveTo</code>, <code>DrawTo</code>, <code>Circle</code>, <code>Rect</code>, <code>Tri</code>, <code>PenColour</code>, <code>Write</code>, <code>Fill</code>, <code>PenWidth</code></td>
+<td>The drawing commands.</td>
+</tr>
+<tr>
+<td><code>Evaluation</code> (<code>IEvaluation</code>)</td>
+<td>Base for commands that name and hold a value.</td>
+</tr>
+<tr>
+<td><code>Variable</code> → <code>Int</code>, <code>Real</code></td>
+<td>Variable declarations.</td>
+</tr>
+<tr>
+<td><code>Assign</code></td>
+<td><code>name = expression</code>.</td>
+</tr>
+<tr>
+<td><code>BooseArray</code>, <code>ArrayCommand</code> → <code>Poke</code>, <code>Peek</code></td>
+<td>Arrays and reading / writing their cells.</td>
+</tr>
+<tr>
+<td><code>ConditionCommand</code> → <code>If</code>, <code>Else</code>, <code>While</code></td>
+<td>Commands that test a condition.</td>
+</tr>
+<tr>
+<td><code>For</code></td>
+<td>Counted loop (also holds its counter if the counter was not declared).</td>
+</tr>
+<tr>
+<td><code>Method</code>, <code>Call</code></td>
+<td>Method definitions and calls.</td>
+</tr>
+<tr>
+<td><code>TurtleCommand</code> → <code>Forward</code>, <code>Back</code>, <code>Turn</code>, <code>SetHeading</code>, <code>PenUp</code>, <code>PenDown</code></td>
+<td>Turtle graphics commands (through <code>ITurtle</code>).</td>
+</tr>
+<tr>
+<td><code>ExtraShapeCommand</code> → <code>Polygon</code>, <code>Star</code>, <code>Ellipse</code>, <code>Arc</code></td>
+<td>Extra shapes drawn around the pen (through <code>IShapeDrawing</code>).</td>
+</tr>
+<tr>
+<td><code>Background</code>, <code>ClearCanvas</code>, <code>FontSize</code></td>
+<td>Canvas commands (through <code>IDrawingStyle</code> and <code>ICanvas.Clear</code>).</td>
+</tr>
+<tr>
+<td><code>End</code></td>
+<td>Closes any block (<code>end if</code>, <code>end while</code>, <code>end for</code>, <code>end method</code>) through <code>IBlockCommand</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Boose / Rendering</strong> - <code>AppCanvas</code> (<code>ICanvas</code>, <code>IDrawingStyle</code>, <code>ITurtle</code>, <code>IShapeDrawing</code>): draws on a <code>Bitmap</code> with GDI+, keeps the pen position, colour, width, fill setting, turtle heading, background colour and font size, and throws <code>CanvasException</code> for anything off the canvas or out of range. <code>CanvasExport</code> saves the canvas as a PNG image.</p>
+<p><strong>Boose / CustomExceptions</strong> - <code>BooseRunTimeException</code> and <code>EndlessLoopException</code> (see Exceptions).</p>
+<p><strong>BOOSEApp</strong> - <code>Form1</code>: the code box, Run / Check / Clear / Load / Save / Export PNG buttons, the message box and the drawing area; catches every error so a bad program never crashes the window.</p>
+<p>How the classes fit together:</p>
+<pre><code>Form1 (BOOSEApp)
+ ├── AppCanvas ............................ ICanvas, IDrawingStyle, ITurtle, IShapeDrawing
+ ├── Parser ............................... IParser
+ │     └── CommandFactory ................. ICommandFactory
+ │           ├── VariableFactory ──&gt; Int / Real
+ │           └── makes ──&gt; MoveTo, Circle, If, While, For, Method, Call, ... (all : Command : ICommand)
+ ├── SyntaxChecker (Check button) ──&gt; its own Parser + StoredProgram
+ ├── CanvasExport (Export PNG button)
+ └── StoredProgram ........................ IStoredProgram
+       ├── List&lt;Command&gt;  (run by the program counter)
+       ├── variables (Evaluation : IEvaluation), methods, call stack, open blocks (IBlockCommand)
+       ├── ExpressionEvaluator ............ IExpressionEvaluator
+       └── limits from BooseSettings (Singleton)
+</code></pre>
+<h3 id="design-patterns">Design patterns</h3>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Where</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Factory Method</td>
+<td><code>CommandFactory.MakeCommand</code></td>
+<td>The parser never needs to know the concrete command classes; adding a command means one new class and one line in the factory.</td>
+</tr>
+<tr>
+<td>Factory (second use)</td>
+<td><code>VariableFactory</code></td>
+<td>One place decides which variable class to make; used for <code>int</code> / <code>real</code> and for method parameters.</td>
+</tr>
+<tr>
+<td>Singleton</td>
+<td><code>BooseSettings.Instance</code></td>
+<td>There must be only one set of interpreter limits; private constructor, <code>Lazy&lt;T&gt;</code> for thread-safe creation.</td>
+</tr>
+<tr>
+<td>Command</td>
+<td>every <code>Command</code> subclass</td>
+<td>Each line is an object with <code>Execute()</code>; <code>StoredProgram</code> runs a list of them without knowing what they do, which is what makes jumps (ifs, loops, methods) possible.</td>
+</tr>
+<tr>
+<td>Template Method</td>
+<td><code>Command.Compile()</code></td>
+<td>The fixed steps (split, check, add to program) are in the base class; each command fills in <code>CheckParameters()</code> and <code>Execute()</code>.</td>
+</tr>
+<tr>
+<td>Strategy / dependency injection</td>
+<td><code>StoredProgram(IExpressionEvaluator)</code>, <code>CommandFactory(ICanvas)</code></td>
+<td>Parts are passed in through interfaces, so they can be swapped (e.g. a different evaluator or canvas).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="interfaces">Interfaces</h3>
+<ul>
+<li><strong>BOOSE interfaces (unchanged):</strong> <code>ICanvas</code> (<code>AppCanvas</code>), <code>ICommand</code> (<code>Command</code>), <code>ICommandFactory</code> (<code>CommandFactory</code>), <code>IEvaluation</code> (<code>Evaluation</code>), <code>IParser</code> (<code>Parser</code>), <code>IStoredProgram</code> (<code>StoredProgram</code>).</li>
+<li><strong>My own interfaces:</strong> <code>IExpressionEvaluator</code> (lets <code>StoredProgram</code> use any evaluator), <code>IBlockCommand</code> (one <code>End</code> command closes if, while, for and method blocks), <code>IDrawingStyle</code> (adds fill, pen width, background colour and font size without changing <code>ICanvas</code>), <code>ITurtle</code> (turtle heading, pen up/down and moving forward), <code>IShapeDrawing</code> (polygons, ellipses and arcs). The extra commands check that the canvas implements these interfaces, so the BOOSE <code>ICanvas</code> is never changed.</li>
+</ul>
+<h3 id="exceptions">Exceptions</h3>
+<ul>
+<li><code>Parser.ParseProgram</code> catches <strong>FactoryException</strong>, <strong>CommandException</strong>, <strong>VarException</strong>, <strong>StoredProgramException</strong> and <strong>BOOSEException</strong> separately and labels each syntax error, e.g. <code>Line 1 [Factory]: Unknown command 'jump'.</code></li>
+<li><code>StoredProgram.Run</code> catches <strong>CanvasException</strong>, <strong>VarException</strong> and <strong>CommandException</strong> separately and wraps each in my <strong>BooseRunTimeException</strong> (line number, category and the original exception).</li>
+<li><code>Form1.RunButton_Click</code> catches <strong>ParserException</strong>, <strong>EndlessLoopException</strong>, <strong>BooseRunTimeException</strong>, <strong>StoredProgramException</strong> and <strong>BOOSEException</strong> separately.</li>
+<li><strong>My own exceptions</strong> extend the BOOSE hierarchy: <code>BooseRunTimeException : StoredProgramException</code> and <code>EndlessLoopException : StoredProgramException</code>.</li>
+</ul>
+<h3 id="unit-tests-243-all-passing">Unit tests (243, all passing)</h3>
+<table>
+<thead>
+<tr>
+<th>Test class</th>
+<th>Tests</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MoveToTests</code>, <code>DrawToTests</code></td>
+<td>4, 3</td>
+<td>moveto and drawto, including off-canvas and wrong parameters</td>
+</tr>
+<tr>
+<td><code>ShapeTests</code>, <code>PenAndWriteTests</code></td>
+<td>8, 7</td>
+<td>circle, rect, tri, pen / pencolour, write</td>
+</tr>
+<tr>
+<td><code>MultilineProgramTests</code></td>
+<td>6</td>
+<td>a whole multiline program, comments, colour changes, every syntax error reported, run-time line numbers</td>
+</tr>
+<tr>
+<td><code>VariableTests</code>, <code>ExpressionEvaluatorTests</code>, <code>ComparisonTests</code></td>
+<td>20, 8, 5</td>
+<td>int, real, assignment, precedence, brackets, comparisons, logic, errors</td>
+</tr>
+<tr>
+<td><code>ArrayTests</code></td>
+<td>22</td>
+<td>array int / real, poke, peek, out-of-bounds, write with <code>+</code></td>
+</tr>
+<tr>
+<td><code>IfTests</code>, <code>LoopTests</code></td>
+<td>17, 18</td>
+<td>if / else if / else (nested), while, for (up, down, nested), endless loops</td>
+</tr>
+<tr>
+<td><code>MethodTests</code></td>
+<td>18</td>
+<td>methods, parameters, return values, nested calls, errors</td>
+</tr>
+<tr>
+<td><code>ExceptionTests</code></td>
+<td>12</td>
+<td>each exception type and both of my own exceptions</td>
+</tr>
+<tr>
+<td><code>DesignPatternTests</code></td>
+<td>11</td>
+<td>Singleton and both factories</td>
+</tr>
+<tr>
+<td><code>AdditionalFeatureTests</code></td>
+<td>18</td>
+<td>fill, penwidth, saving and loading programs</td>
+</tr>
+<tr>
+<td><code>MathFunctionTests</code></td>
+<td>15</td>
+<td>every maths function, functions inside each other, and their errors</td>
+</tr>
+<tr>
+<td><code>TurtleTests</code></td>
+<td>15</td>
+<td>forward, back, turn, heading, penup / pendown, off-canvas errors</td>
+</tr>
+<tr>
+<td><code>ExtraShapeTests</code></td>
+<td>12</td>
+<td>polygon, star, ellipse, arc, filled and outline, range errors</td>
+</tr>
+<tr>
+<td><code>CanvasCommandTests</code></td>
+<td>12</td>
+<td>background, clear, fontsize and their errors</td>
+</tr>
+<tr>
+<td><code>ExportAndCheckTests</code></td>
+<td>12</td>
+<td>PNG export (real PNG file, size, drawing kept) and the syntax checker</td>
+</tr>
+</tbody>
+</table>
+<h3 id="screenshots-of-the-example-programs">Screenshots of the example programs</h3>
+<ul>
+<li><a href="02Assignment2_BOOSE_ProgrammingLanguage/Screenshots/1BasicDrawing">1BasicDrawing</a> - including <code>1unrestrictedDrawing.png</code></li>
+<li><a href="02Assignment2_BOOSE_ProgrammingLanguage/Screenshots/2Variables">2Variables</a> - ints, reals, arrays and an out-of-bounds error</li>
+<li><a href="02Assignment2_BOOSE_ProgrammingLanguage/Screenshots/3IfsAndLoops">3IfsAndLoops</a></li>
+<li><a href="02Assignment2_BOOSE_ProgrammingLanguage/Screenshots/4Methods">4Methods</a></li>
+<li><a href="02Assignment2_BOOSE_ProgrammingLanguage/Screenshots/5miscellaneous">5miscellaneous</a> - including bar_chart, bulls_eye and color_ramp</li>
+<li><a href="02Assignment2_BOOSE_ProgrammingLanguage/Screenshots/Additional">Additional features</a> - fill and pen width, maths functions, turtle graphics, extra shapes, canvas commands, Check and Export PNG</li>
+</ul>
+<h3 id="ai-system-and-approach">AI system and approach</h3>
+<p>I used <strong>Claude (Anthropic, Claude Opus 5.5 in the Claude app)</strong> as my AI programming assistant. I worked one small feature at a time on its own Git branch: I asked for the next step, the AI wrote the code and unit tests, and I added the files in Visual Studio, built, ran the tests and the example programs, and sent screenshots of the results back. When the AI needed my existing code to change it, I sent it my current files so the new code would match. Each sub-feature was one commit with one entry in my AI programming log containing my prompt, the full response with all the code, an explanation, the real result, and my own critique of the AI's output; each feature was merged with a pull request. The AI did make mistakes that the build or tests caught (for example a wrong namespace, and branching before pulling main), and these are recorded in the critiques. All the code was run and tested on my own machine before it was committed.</p>
+<h3 id="ai-logs-1">AI logs</h3>
+<ul>
+<li><a href="02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.html">AI programming log</a> - prompts and full AI responses with all code, explanation, result and critique for every step (Entries 1-22).</li>
+<li><a href="02Assignment2_BOOSE_ProgrammingLanguage/AI_domainExpert_log.html">AI domain expert log</a> - using the AI to learn the background of the language and interpreter design.</li>
+</ul>
 <p>You must explain your code in your demo or you will be asked to do it again/a live demo.</p>
 <p>Edit the YouTube Links above, the part in the square brackets is the text you see and doesn't need to change. Put the url of your demo inside the round brackets and check it clicks through to your demo.</p>
 <h1 id="submitting-assignments">Submitting Assignments</h1>

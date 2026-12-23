@@ -11963,6 +11963,44 @@ I used **Claude (Anthropic, Claude Opus 5.5 in the Claude app)** as my AI progra
 <li>The section was replaced as a whole, so anything I had added to it myself had to be checked and copied back by hand.</li>
 </ul>
 <p><strong>Commit:</strong> Update README with the additional features, new interfaces and 243 unit tests</p>
+<hr>
+<h2 id="entry-24---23122026-1243---documentation-3-rebuilding-the-docfx-site-with-the-additional-feature-classes">Entry 24 - 23/12/2026 12:43 - Documentation 3: rebuilding the DocFX site with the additional feature classes</h2>
+<p><strong>Prompt summary:</strong></p>
+<p>Rebuild the DocFX documentation site so it includes the classes and interfaces added in Feature 9, check it locally, and publish it to my GitHub Pages site.</p>
+<p><strong>Exact prompts:</strong> (no text - screenshot of the merged pull request #16), then &quot;tell me the steps from where&quot;.</p>
+<p><strong>Response:</strong></p>
+<p>The existing <code>feature6-documentation</code> branch was reused: <code>origin/main</code> was merged into it so it had all the Feature 9 code and the updated README and logs. The site was then rebuilt from the repo root and checked locally before publishing:</p>
+<pre><code>cd ..\..
+docfx docfx.json
+docfx serve docs
+</code></pre>
+<p>(<code>cd ..\..</code> was needed because the Developer PowerShell opened in the <code>BOOSEInterpreter</code> folder, where <code>docfx docfx.json</code> gave &quot;FileNotFoundException: Cannot find config file&quot;.)</p>
+<p>The new site was then copied to my public <code>boose-docs</code> repository, which hosts the GitHub Pages site, and pushed:</p>
+<pre><code>Copy-Item -Path docs\* -Destination ..\boose-docs -Recurse -Force
+cd ..\boose-docs
+git add -A
+git commit -m &quot;Update documentation site with the additional feature classes&quot;
+git push
+</code></pre>
+<p>The regenerated <code>api</code> and <code>docs</code> folders in the coursework repo are committed on <code>feature6-documentation</code> and merged with a pull request.</p>
+<p><strong>Explanation:</strong></p>
+<ul>
+<li>DocFX reads the XML comments from the compiled projects, so the new classes (<code>SyntaxChecker</code>, <code>CheckResult</code>, <code>CanvasExport</code>, the turtle, shape and canvas command classes) and my new interfaces (<code>ITurtle</code>, <code>IShapeDrawing</code>) appear with the descriptions written in their <code>&lt;summary&gt;</code> comments.</li>
+<li><code>docfx serve docs</code> shows the site at http://localhost:8080 so it can be checked before it is published.</li>
+<li>The Classroom repository does not allow students to change its GitHub Pages settings, so the site is published from my own public repository, as in Entry 16.</li>
+</ul>
+<p><strong>Result:</strong></p>
+<p><code>docfx docfx.json</code> gave &quot;Build succeeded with warning&quot;, 6 warning(s) and 0 error(s), building 118 API files. The 6 warnings were &quot;InvalidFileLink&quot; for the README links to the Screenshots folders (DocFX only links to files; the links still work on GitHub).</p>
+<p>Locally, the BOOSE.BOOSEarchitecture namespace listed CheckResult, IShapeDrawing, ITurtle and SyntaxChecker, and the ITurtle page showed its description, the Heading and PenIsDown properties and the Forward and Turn methods.</p>
+<p>The push to <code>boose-docs</code> succeeded (commit &quot;Update documentation site with the additional feature classes&quot;) and the github-pages deployment showed green. At first the live site still showed the old list because the browser had cached it; in a private window, <a href="https://raghav7ich.github.io/boose-docs/api/BOOSE.BOOSEarchitecture.html">https://raghav7ich.github.io/boose-docs/api/BOOSE.BOOSEarchitecture.html</a> showed the new classes and interfaces, and the ExpressionEvaluator description now includes the maths functions.</p>
+<p><strong>My critique of the AI output:</strong></p>
+<ul>
+<li>The terminal opening in the wrong folder caused an error; the AI could have said to check the folder before running DocFX.</li>
+<li>The site has to be copied to a second repository by hand every time, so it can easily get out of date; a GitHub Actions workflow could build and publish it automatically.</li>
+<li>The browser cache made it look as if publishing had failed, which wasted time; the AI only suggested this after the first check.</li>
+<li>The README folder-link warnings are left in every build; linking to a file in each folder, or excluding README.md from DocFX, would remove them.</li>
+</ul>
+<p><strong>Commit:</strong> Rebuild the DocFX documentation site with the additional feature classes</p>
 
 </article>
 
